@@ -77,10 +77,13 @@ see would repeat the failure the paper documents.
 
 ## Results at a glance
 
-* 28 benchmark $\times$ detector cells, 17 reportable (at least 30 labelled segments).
-* No reportable cell supports a structural gain of five percentage points; 9 exclude it, 8 are
+* 28 benchmark $\times$ detector cells, 14 admitted to the formal test after the admission rules
+  (at least 30 segments, a realised benign rate below 0.30, a disjoint calibration split and verified
+  score alignment).
+* No admitted cell supports a structural gain of five percentage points; 7 exclude it and 7 are
   undecided.
-* 14 of the 17 are themselves too small to detect a five-point gain at 80% power.
+* Only one admitted cell (VAR-residual on SVDB) reaches the 80% planning power target; for the rest the
+  benign sample alone caps the attainable power below 0.8.
 * Measured prevalence of structural anomalies: 2% (single criterion) to 9% (three criteria, 57%
   undecided).
 * Detection floors implied by each benchmark's own size: 22--86%.
