@@ -1,0 +1,10 @@
+file,dataset,segments,S_only,benign,ben_S_only,null,p0_ucb,p,verdict
+171_SWaT_id_1_Sensor_tr_3749_1st_9522.csv,SWaT,6,0,2,0,0.0,0.776,1.0,INADEQUATE
+172_SWaT_id_2_Sensor_tr_23700_1st_23800.csv,SWaT,27,0,20,0,0.0,0.139,1.0,INADEQUATE
+138_CATSv2_id_1_Sensor_tr_16568_1st_16668.csv,CATSv2,3,0,3,0,0.0,0.632,1.0,INADEQUATE
+139_CATSv2_id_2_Sensor_tr_5592_1st_5692.csv,CATSv2,10,0,9,0,0.0,0.283,1.0,INADEQUATE
+077_SMD_id_21_Facility_tr_3026_1st_3126.csv,SMD,7,0,10,0,0.0,0.259,1.0,INADEQUATE
+078_SMD_id_22_Facility_tr_500_1st_326.csv,SMD,5,0,12,0,0.0,0.221,1.0,INADEQUATE
+144_SMAP_id_1_Sensor_tr_2052_1st_5300.csv,SMAP,1,0,2,0,0.0,0.776,1.0,INADEQUATE
+145_SMAP_id_2_Sensor_tr_2133_1st_5400.csv,SMAP,1,0,2,0,0.0,0.776,1.0,INADEQUATE
+003_MSL_id_2_Sensor_tr_883_1st_1238.csv,MSL,2,0,2,0,0.0,0.776,1.0,INADEQUATE

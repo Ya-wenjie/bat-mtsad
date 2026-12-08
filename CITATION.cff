@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: Can a Benchmark Test a Structural Claim? Code and benchmark
+message: If you use this code or BENCH-MPS, cite the paper.
+authors:
+  - family-names: Yang
+    given-names: Wenjie
+year: 2026
+license: MIT

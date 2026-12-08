@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv*/
+external/
+data/bench_mps_v1/series/
+data/bench_mps_v2/
+work/
