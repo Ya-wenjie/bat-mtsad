@@ -185,9 +185,11 @@ $p^*$ is a labelled probability at that planning rate. These calculations concer
 power against zero gain; support for a five-point claim requires its interval to clear five points.
 
 \begin{proposition}[Invariance]\label{prop:invariance}
-For order-statistic thresholds, let $g$ be strictly increasing and let $s'_A=g\circ s_A$ be the rescaled scores of detector $A$.
-Then the claim verdict is unchanged. The same holds for any strictly increasing rescaling of the
-marginal detector, applied to that detector alone.
+Fix each detector's alarm budget, calibration endpoints and strict exceedance rule.
+For $D\in\{A,M\}$, apply the same strictly increasing map $g_D$ to all calibration
+and evaluation scores of $D$, using the identity for any unmodified detector.
+If each cutoff is a calibration order statistic at its original rank, both alarm
+sets and the resulting verdict are unchanged.
 \end{proposition}
 
 \begin{proof}
@@ -199,6 +201,8 @@ Q_{1-\rho}\{g(s_A(t))\}&=g\bigl(Q_{1-\rho}\{s_A(t)\}\bigr),\\
 The alarm set, and therefore every count
 in Definitions~\ref{def:sonly}--\ref{def:verdict}, is unchanged.
 \end{proof}
+
+We flag any cell with fewer than ten independent files contributing labelled or benign windows. Resampling so few distinct files gives an unreliable interval, and we quote its verdict as provisional. Ten files is a reporting threshold. Coverage can still fall below nominal above it.
 
 \subsection{Scope}\label{sec:scope}
 

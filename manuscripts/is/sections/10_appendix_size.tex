@@ -6,17 +6,15 @@ Table~\ref{tab:size} uses 3000 Monte Carlo trials per setting. The grid varies $
 
 At a nominal $5\%$ level, the plug-in test rejects in up to $35\%$ of null trials. The split-budget test yields $0.1\%$ size and mean power of $0.07$. Fisher's test has finite-sample size control under the independence model (Proposition~\ref{prop:size}).
 
-\begin{table}[htbp]
-\centering\small
-\caption{Verdicts for a five-point gain using 95\% Newcombe intervals. Each row pools 2,000 independent-binomial trials per admitted cell (28,000 total), with $m=31$--2071 labelled segments, $n=22$--1662 benign windows and observed benign exclusive rates of 0--26.3\%.}
-\label{tab:rule}
-\begin{tabular}{rrrr}
-\toprule
-True gain (points) & Supported (\%) & Excluded (\%) & Undecided (\%) \\
-\midrule
-0 & 0.14 & 25.62 & 74.25 \\
-5 & 1.97 & 1.81 & 96.23 \\
-10 & 19.28 & 0.30 & 80.43 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{sections/rule_table}
+
+We also checked the public audit's percentile interval at true gain 0.05. Each of
+$G=3,5,10,20,50$ independent files supplied 20 labelled and 20 benign outcomes
+with means 0.15 and 0.10. Independent beta-binomial draws for each arm gave
+within-file correlations of 0, 0.1 or 0.3 (binomial sampling at zero).
+Each of 2,000 trials per cell used 4,000 paired whole-file resamples (Table~\ref{tab:coverage}). Coverage
+ranged from 79.15--88.15\% at three to five files and 94.30--94.55\% at 50.
+For future small-file studies we recommend evaluating a studentized interval
+with a $t_{G-1}$ critical value before fixing the analysis protocol.
+
+\input{sections/coverage_table}

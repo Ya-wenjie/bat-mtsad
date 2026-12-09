@@ -4,10 +4,9 @@ Run commands from the directory containing this file, with Python 3.12, NumPy, p
 
 ```sh
 python experiments/render_tables.py
-python oracle/audit_admission.py
 ```
 
-The first command writes ten TeX fragments to `generated_tables/`. The renderer uses the manuscript's table-generation functions with normalized configuration fields for Table 1. Tables 6 and 7 are fragments wrapped by the manuscript for their captions. In the map below, `master/` abbreviates `results/master/`.
+This command reads only released CSVs and writes thirteen TeX fragments to `generated_tables/`. The renderer uses the manuscript's table-generation functions with normalized configuration fields for Table 1. The length-matching and discordance tables are fragments wrapped by the manuscript for their captions. In the map below, `master/` abbreviates `results/master/`.
 
 | Printed table | Input in this package | Generator within experiments/render_tables.py | Generated TeX |
 |---|---|---|---|
@@ -15,13 +14,15 @@ The first command writes ten TeX fragments to `generated_tables/`. The renderer 
 | 2. Benchmark inventory | manuscripts/is/figures/benchmark_scale.csv | auxiliary_tables; file-level inventory summarized by benchmark | scale_table.tex |
 | 3. Primary gains and intervals | master/cells.csv | public_tables; select admitted cells and file-bootstrap limits | main_effects.tex |
 | 4. Planning power | master/cells.csv | public_tables; planning rate, first crossing, upper bound and power at observed m | adequacy_table.tex |
-| 5. Probability floors | master/cells.csv and master/detection_floors.csv | public_tables and bat_power.detection_floor; invert Fisher power and check the saved floors | floors_table.tex |
+| 5. Probability floors | master/detection_floors.csv | public_tables; render the archived floors | floors_table.tex |
 | 6. Length matching | master/paired/by_dataset_pair_bootstrap.csv | auxiliary_tables; paired estimates, counts and degeneracy | lengthmatch_table.tex |
 | 7. Discordances | master/cells.csv | public_tables; A-only and M-only counts, net differences and McNemar test | netgain_table.tex |
 | 8. BENCH-MPS v1 and historical v3 | master/bench_mps.csv | auxiliary_tables; counts, interval, verdict and structural recall | bench_mps_table.tex |
-| B.9. Size and power | results/p10_classical/simulation.csv | auxiliary_tables; maximum null rejection and mean alternative rejection by test | size_table.tex |
-| B.10. Claim-rule verdict frequencies | master/rule_simulation.csv | Pool the archived counts as described below | In the appendix source |
-| C.11. Full admission audit | master/cells.csv | public_tables; all 28 detector-by-benchmark rows | audit_table.tex |
+| 9. Independent oracle | oracle/confirmatory_bat_results.csv | oracle_table; disjoint counts and observed window budgets | oracle_table.tex |
+| B.10. Size and power | results/p10_classical/simulation.csv | auxiliary_tables; maximum null rejection and mean alternative rejection by test | size_table.tex |
+| B.11. Claim-rule verdict frequencies | master/rule_simulation.csv | rule_table; pool archived counts by truth | rule_table.tex |
+| B.12. Cluster interval coverage | master/cluster_coverage.csv | coverage_table; reshape archived coverage by file count and correlation | coverage_table.tex |
+| C.13. Full admission audit | master/cells.csv | public_tables; all 28 detector-by-benchmark rows | audit_table.tex |
 
 ## Three-way interval rule
 

@@ -4,9 +4,8 @@ Multivariate time-series anomaly detection (TSAD) benchmarks are used to attribu
 
 None of the admitted public-benchmark cells supports a five-percentage-point gain over the marginal reference. On independent trajectories with a purely cross-variable covariance intervention, a likelihood-ratio oracle matched to the intervention clears that target. The interval for a prespecified single-channel control excludes it.
 
-We make three contributions. We formulate structural gain as the difference between detector-exclusive
-rates on labelled and benign windows and derive its detection adequacy under an independent sampling
-model (Section~\ref{sec:formulation}). We design an audit with disjoint calibration, guard-banded
-length matching and file-level claim intervals (Sections~\ref{sec:procedure} and \ref{sec:experiments}).
-We build BENCH-MPS to test detector-specific gains under controlled interventions and include a
-positive control on independent trajectories that preserves each channel's temporal law (Section~\ref{sec:bench_mps}).
+Our contribution is the detector-exclusive gain estimand, the design rules linking
+benign-window sampling and event prevalence to attainable resolution, and BENCH-MPS
+with its independent covariance-intervention positive control. For inference we use
+established tools: Fisher's exact test, proportion and bootstrap intervals, and
+power obtained by summing rejection probabilities under a specified alternative.

@@ -1,41 +1,41 @@
 \begin{table}[htbp]
 \centering\small
 \setlength{\tabcolsep}{3pt}
-\caption{Admission audit. $X$ and $K$ count detector-exclusive hits. File counts show contributing/audited files. Holm values adjust Fisher tests across admitted cells. Calibration denotes an unusable split, budget a severe point-budget failure, and checkpoint evaluation-based model selection.}
+\caption{Admission audit. $X$ and $K$ count detector-exclusive hits. File counts show contributing/audited files. A dagger marks fewer than ten contributing files: intervals are unreliable and admitted verdicts provisional. Holm values adjust Fisher tests across admitted cells. Calibration denotes an unusable split, budget a severe point-budget failure, and checkpoint evaluation-based model selection.}
 \label{tab:audit}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrrrl}
 \toprule
 Detector & Benchmark & Files & $m$ & $n$ & $X$ & $K$ & $\hat\Delta$ & Holm & Admitted \\
 \midrule
-VAR-res & CATSv2 & 6/6 & 64 & 67 & 6 & 6 & +0.004 & 1 & Yes \\
+VAR-res & CATSv2 & 6/6$^\dagger$ & 64 & 67 & 6 & 6 & +0.004 & 1 & Yes \\
 VAR-res & Exathlon & 26/26 & 105 & 99 & 8 & 0 & +0.076 & 0.056 & Yes \\
 VAR-res & GHL & 25/25 & 52 & 53 & 0 & 3 & -0.057 & 1 & Yes \\
 VAR-res & MITDB & 13/13 & 196 & 179 & 44 & 47 & -0.038 & 1 & Yes \\
 VAR-res & MSL & 14/16 & 8 & 18 & 0 & 3 & -0.167 & -- & No: $m<30$; calibration \\
-VAR-res & OPPORTUNITY & 8/8 & 5 & 12 & 2 & 3 & +0.150 & -- & No: $m<30$ \\
-VAR-res & PSM & 1/1 & 25 & 33 & 4 & 3 & +0.069 & -- & No: $m<30$ \\
+VAR-res & OPPORTUNITY & 8/8$^\dagger$ & 5 & 12 & 2 & 3 & +0.150 & -- & No: $m<30$ \\
+VAR-res & PSM & 1/1$^\dagger$ & 25 & 33 & 4 & 3 & +0.069 & -- & No: $m<30$ \\
 VAR-res & SMAP & 27/27 & 31 & 58 & 2 & 6 & -0.039 & 1 & Yes \\
 VAR-res & SMD & 22/22 & 89 & 167 & 5 & 10 & -0.004 & 1 & Yes \\
 VAR-res & SVDB & 31/31 & 2071 & 1662 & 377 & 225 & +0.047 & 0.0009 & Yes \\
-VAR-res & SWaT & 2/2 & 32 & 22 & 0 & 0 & +0.000 & 1 & Yes \\
-Cond-res & CATSv2 & 6/6 & 64 & 67 & 3 & 4 & -0.013 & 1 & Yes \\
+VAR-res & SWaT & 2/2$^\dagger$ & 32 & 22 & 0 & 0 & +0.000 & 1 & Yes \\
+Cond-res & CATSv2 & 6/6$^\dagger$ & 64 & 67 & 3 & 4 & -0.013 & 1 & Yes \\
 Cond-res & MSL & 14/16 & 8 & 18 & 0 & 0 & +0.000 & -- & No: $m<30$; calibration \\
 Cond-res & SMAP & 27/27 & 31 & 58 & 1 & 7 & -0.088 & 1 & Yes \\
 Cond-res & SMD & 22/22 & 89 & 167 & 5 & 9 & +0.002 & 1 & Yes \\
-Cond-res & SWaT & 2/2 & 32 & 22 & 0 & 1 & -0.045 & 1 & Yes \\
-GDN & CATSv2 & 2/2 & 11 & 12 & 0 & 0 & +0.000 & -- & No: $m<30$; budget \\
-GDN & SWaT & 2/2 & 32 & 22 & 0 & 0 & +0.000 & -- & No: budget \\
-CATCH & CATSv2 & 5/5 & 57 & 59 & 5 & 14 & -0.150 & 1 & Yes \\
-CATCH & MSL & 4/6 & 1 & 3 & 0 & 1 & -0.333 & -- & No: $m<30$; $K/n>0.30$; calibration \\
-CATCH & SMAP & 7/7 & 7 & 14 & 0 & 4 & -0.286 & -- & No: $m<30$ \\
-CATCH & SMD & 6/6 & 24 & 64 & 4 & 13 & -0.036 & -- & No: $m<30$ \\
-CATCH & SWaT & 2/2 & 32 & 22 & 0 & 1 & -0.045 & 1 & Yes \\
-GDformer & CATSv2 & 5/5 & 57 & 59 & 10 & 22 & -0.197 & -- & No: $K/n>0.30$; checkpoint \\
-GDformer & MSL & 4/6 & 1 & 3 & 0 & 1 & -0.333 & -- & No: $m<30$; $K/n>0.30$; calibration; checkpoint \\
-GDformer & SMAP & 7/7 & 7 & 13 & 0 & 5 & -0.385 & -- & No: $m<30$; $K/n>0.30$; checkpoint \\
-GDformer & SMD & 6/6 & 24 & 64 & 2 & 17 & -0.182 & -- & No: $m<30$; checkpoint \\
-GDformer & SWaT & 2/2 & 32 & 22 & 0 & 2 & -0.091 & -- & No: checkpoint \\
+Cond-res & SWaT & 2/2$^\dagger$ & 32 & 22 & 0 & 1 & -0.045 & 1 & Yes \\
+GDN & CATSv2 & 2/2$^\dagger$ & 11 & 12 & 0 & 0 & +0.000 & -- & No: $m<30$; budget \\
+GDN & SWaT & 2/2$^\dagger$ & 32 & 22 & 0 & 0 & +0.000 & -- & No: budget \\
+CATCH & CATSv2 & 5/5$^\dagger$ & 57 & 59 & 5 & 14 & -0.150 & 1 & Yes \\
+CATCH & MSL & 4/6$^\dagger$ & 1 & 3 & 0 & 1 & -0.333 & -- & No: $m<30$; $K/n>0.30$; calibration \\
+CATCH & SMAP & 7/7$^\dagger$ & 7 & 14 & 0 & 4 & -0.286 & -- & No: $m<30$ \\
+CATCH & SMD & 6/6$^\dagger$ & 24 & 64 & 4 & 13 & -0.036 & -- & No: $m<30$ \\
+CATCH & SWaT & 2/2$^\dagger$ & 32 & 22 & 0 & 1 & -0.045 & 1 & Yes \\
+GDformer & CATSv2 & 5/5$^\dagger$ & 57 & 59 & 10 & 22 & -0.197 & -- & No: $K/n>0.30$; checkpoint \\
+GDformer & MSL & 4/6$^\dagger$ & 1 & 3 & 0 & 1 & -0.333 & -- & No: $m<30$; $K/n>0.30$; calibration; checkpoint \\
+GDformer & SMAP & 7/7$^\dagger$ & 7 & 13 & 0 & 5 & -0.385 & -- & No: $m<30$; $K/n>0.30$; checkpoint \\
+GDformer & SMD & 6/6$^\dagger$ & 24 & 64 & 2 & 17 & -0.182 & -- & No: $m<30$; checkpoint \\
+GDformer & SWaT & 2/2$^\dagger$ & 32 & 22 & 0 & 2 & -0.091 & -- & No: checkpoint \\
 \bottomrule
 \end{tabular}}
 \end{table}

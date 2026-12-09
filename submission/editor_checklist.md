@@ -1,6 +1,6 @@
 # Editor verification checklist
 
-- Regenerate all ten numbered tables with the command and input map in REPRODUCE.md. Check the full audit contains 28 cells, including the diagnostic rows.
+- Regenerate all thirteen numbered tables with the command and input map in REPRODUCE.md. Check the full audit contains 28 cells, including the diagnostic rows.
 - Filter cells.csv to reportable rows. Verify 14 admitted, seven excluded, seven undecided, and one meeting the independent-binomial planning target.
 - Sum rule_simulation.csv by truth. Verify 38 supports at zero gain, 26,943 undecided at the five-point boundary and 5,397 supports at ten points. Each denominator is 28,000.
 - Compare the framework diagram with Algorithm 1. Compare the 14 joint-power coordinates with admitted cell sizes, accounting for repeated coordinates. The contour surface fixes the benign rate at 0.10. The planning table uses each cell's own rate.

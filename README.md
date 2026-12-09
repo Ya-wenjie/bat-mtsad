@@ -10,7 +10,7 @@ question, and every table in the paper.
 
 ## Final manuscript and verification
 
-The [reproduction guide](submission/REPRODUCE.md) maps all ten manuscript tables to their data and renderer. The package includes the rule simulation, trajectory-level oracle audit, benchmark builder and four score archives. The [manuscript](manuscripts/is/main.pdf) and [blind copy](submission/main_blind.pdf) build from the same TeX source. Run the guide from the submission directory to reproduce the final numbers.
+The [reproduction guide](submission/REPRODUCE.md) maps all thirteen manuscript tables to their data and renderer. Six of the 14 admitted verdicts are provisional because fewer than ten independent files contribute. Nominal 95% file-bootstrap coverage is reported in the [simulation grid](results/master/cluster_coverage.csv). The package includes the rule simulation, trajectory-level oracle audit, benchmark builder and four score archives. The [manuscript](manuscripts/is/main.pdf) and [blind copy](submission/main_blind.pdf) build from the same TeX source. Run the guide from the submission directory to reproduce the final numbers.
 
 ## What is here
 

@@ -3,7 +3,7 @@
 Algorithm~\ref{alg:bat} takes a benchmark, a detector pair, an alarm budget and the calibration parameters. Apply the admission criteria in Appendix~\ref{app:audit}.
 
 \begin{algorithm}[H]
-\caption{Adequacy test for a structural claim}
+\caption{Adequacy test for a structural claim.}
 \label{alg:bat}
 \begin{algorithmic}[1]
 \Require benchmark $(\mathbf{X},\mathbf{y})$; structure-aware detector $A$; marginal reference $M$;
@@ -47,4 +47,4 @@ power assessment. Source: Algorithm~\ref{alg:bat}.}
 
 \paragraph{Parameters.} The main budget is $\rho=1\%$, with $0.1\%$, $0.5\%$ and $2\%$ for sensitivity. Use $G\ge W$ (Lemma~\ref{lem:guard}), apply the audit admission criteria. A single hit below that count can move a $p$-value by an order of magnitude.
 
-\paragraph{Inputs and cost.} The audit uses existing scores, segment boundaries and a smoothed per-variable z-score reference. Strictly monotone score rescaling preserves the verdict (Proposition~\ref{prop:invariance}). With fixed alarm sets, classification takes $O(N)$ and null construction $O(|\mathcal{B}|)$. The test is applied once to the resulting table. In our implementation the audit takes seconds per series.
+\paragraph{Inputs and cost.} The audit uses existing scores, segment boundaries and a smoothed per-variable z-score reference. Strictly increasing score rescaling with order-statistic cutoffs preserves the verdict (Proposition~\ref{prop:invariance}). With fixed alarm sets, classification takes $O(N)$ and null construction $O(|\mathcal{B}|)$. The test is applied once to the resulting table. In our implementation the audit takes seconds per series.

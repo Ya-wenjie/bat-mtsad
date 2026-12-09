@@ -44,4 +44,17 @@ For both detectors, each evaluated endpoint uses only post-calibration observati
 
 The confirmatory v2 construction propagates the state continuously across both boundaries of the covariance intervention. Its structural segments change only cross-variable dependence, whereas the permutation in the released v1 benchmark can also change temporal order within a channel. We fixed the protocol before evaluation and resampled whole independent trajectories for each 95\% interval.
 
-The oracle alone hit 281 of 960 labelled segments and 134 of 840 benign windows, giving a benign exclusive rate of 16.0\%, below the 30\% admission ceiling. Across 120 v2 trajectories, the oracle gained 13.3 percentage points over the BAT marginal reference (interval $[9.7,16.8]$) and 21.2 points over the fixed single-channel detector ($[17.2,25.0]$). Both lower bounds exceed five points. Against the BAT reference, the single-channel control yielded $-6.6$ points ($[-9.5,-3.6]$), excluding the target. For a deployable detector pair, prevalence sets a target for the difference in hit rates. Under the nested-hit and zero benign-exclusivity assumptions of Proposition~\ref{prop:prevalence}, $\Delta=s(r_A-r_M)$, so reaching $\delta_{\min}$ requires $r_A-r_M\ge\delta_{\min}/s$ on structural segments. At the high end of the measured public prevalence range ($s\simeq9\%$), the required hit-rate difference is about 56 percentage points. At $s\simeq2\%$, it is 250 points, beyond the maximum possible difference of 100. For the deployable conditional residual on 240 independent v3 trajectories, the gain over BAT was 1.1 points ($[-0.2,2.3]$), also excluding the target.
+\input{sections/oracle_table}
+
+Table~\ref{tab:indoracle} gives the paired counts. The oracle's exclusive benign rate
+against BAT was 134/840 (16.0\%), below the admission ceiling of 30\%.
+Figure~\ref{fig:forest} shows which intervals clear the five-point target.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_confirmation.pdf}
+\caption{Independent-trajectory gains and 95\% trajectory-bootstrap intervals. The dotted line marks zero and the dashed line marks the five-point claim threshold.}
+\label{fig:forest}
+\end{figure}
+
+For a deployable detector pair, prevalence sets a target for the difference in hit rates. Under the nested-hit and zero benign-exclusivity assumptions of Proposition~\ref{prop:prevalence}, $\Delta=s(r_A-r_M)$, so reaching $\delta_{\min}$ requires $r_A-r_M\ge\delta_{\min}/s$ on structural segments. At the high end of the measured public prevalence range ($s\simeq9\%$), the required hit-rate difference is about 56 percentage points. At $s\simeq2\%$, it is 250 points, beyond the maximum possible difference of 100. For the deployable conditional residual on 240 independent v3 trajectories, the gain over BAT was 1.1 points ($[-0.2,2.3]$), also excluding the target.

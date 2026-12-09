@@ -149,8 +149,8 @@ J.~Wei, Y.~Li, B.~Chen, Y.~Zhao, H.~Li, D.~Yao, B.~Lu, X.~Ye, J.~Feng, S.-K.
 
 \bibitem{pinet2026mostlyunivariate}
 M.~Pinet, J.~Cumin, S.~Berlemont, D.~Vaufreydaz, Anomalies in multivariate time
-  series benchmarks are mostly univariate, arXiv preprint arXiv:2606.02670
-  (2026).
+  series benchmarks are mostly univariate, in: KDD Workshop on Mining and
+  Learning from Time Series (MiLeTS), 2026, arXiv:2606.02670.
 
 \bibitem{hespeler2025temporal}
 S.~C. Hespeler, P.~Moriano, M.~Li, S.~C. Hollifield, Temporal cross-validation
