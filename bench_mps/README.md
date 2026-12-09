@@ -29,10 +29,10 @@ python -m bench_mps.build --out data/bench_mps_v1     # seed and all parameters 
 python -m bench_mps.make_scores                        # rebuilds the shipped score arrays
 ```
 
-Reproduce the published verification numbers:
+Reproduce the current five-detector table from the repository root:
 
 ```bash
-python -m bench_mps.verify
+python experiments/bench_mps/validity_v1.py
 ```
 
 ## Design
@@ -47,7 +47,7 @@ python -m bench_mps.verify
 | Unlabelled nuisance | 15% of series receive two noise bursts in benign stretches, which a structural detector flags and the labels call benign |
 | Training prefix | first 30% of each series; a 900-observation benign **calibration split** follows it and sets the thresholds |
 
-## Verification (reproducible with `python -m bench_mps.verify`)
+## Historical verification (reproducible with `python -m bench_mps.verify`)
 
 | Detector | structure-only | null | p | verdict | structural recall |
 |---|---|---|---|---|---|

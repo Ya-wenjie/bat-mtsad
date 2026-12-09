@@ -26,19 +26,15 @@ results/            the CSV tables the paper's numbers come from
 ```bash
 pip install -r requirements.txt
 
-# regenerate the 120 series (deterministic, ~2 min) and reproduce the benchmark verification
+# Build v1 if the series are absent, then reproduce the five-row verification.
 python -m bench_mps.build
-python -m bench_mps.verify --detectors s4,cond
+python experiments/bench_mps/validity_v1.py
 ```
 
-`bench_mps.verify` reports, for each detector, the number of detector-exclusive segments, the benign
-null rate, the confidence-bounded null, the $p$-value and the verdict. The numbers should match
-`data/bench_mps_v1/verification.json`.
-
-The trained-detector scores (CATCH 2024, GDformer 2025) ship with the repository as float16 arrays;
-`python -m bench_mps.verify --detectors catch,gdformer` evaluates them without retraining. Retraining
-requires the official code of those two models, cloned into `external/`; `detectors/README` describes
-the layout.
+The verifier writes the five detector rows and their per-series counts under
+`results/master/`. It computes Rank-LR and VAR-res from the series and reads the
+archived conditional-residual, CATCH and GDformer scores. The earlier
+`bench_mps.verify` command and its JSON describe the historical analysis.
 
 ## Reproducing the paper's tables
 
@@ -60,11 +56,10 @@ protocol, the file layout and the per-cell counts that the tables report.
 
 ## BENCH-MPS
 
-120 independent series of 6470 observations (20 variables, stationary VAR(1), spectral radius 0.70),
+120 intervention draws on one shared background trajectory of 6470 observations (20 variables, stationary VAR(1), spectral radius 0.70),
 960 labelled segments of 100 observations: 360 structural and 600 marginal, plus 20 unlabelled nuisance
 bursts. A structural segment permutes three variables inside the segment, which preserves each
-variable's marginal distribution but destroys the cross-variable coupling. Fifteen percent of the series
-also carry two unlabelled noise bursts, which give the benchmark a non-degenerate null rate.
+variable's marginal distribution but destroys the cross-variable coupling. Each series has a 15% chance of receiving two unlabelled noise bursts, which give the benchmark a non-degenerate null rate.
 
 The data card (`bench_mps/datacard.md`) documents the construction, the seeds and the verification.
 
@@ -87,8 +82,10 @@ see would repeat the failure the paper documents.
 * Measured prevalence of structural anomalies: 2% (single criterion) to 9% (three criteria, 57%
   undecided).
 * Detection floors implied by each benchmark's own size: 22--86%.
-* BENCH-MPS: the conditional statistic supports the contrast, the VAR-residual statistic is undecided,
-  and both trained detectors are excluded.
+* On BENCH-MPS v1, no detector supports the five-point gain. VAR-res and CATCH
+  exclude it. Cond-res is undecided at +6.1 points (95% interval +4.7 to +7.7).
+  GDformer and Rank-LR are diagnostic. Rank-LR detects 360/360 structural segments
+  and alarms exclusively on 361/840 matched benign windows.
 
 ## Licence and citation
 
