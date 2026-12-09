@@ -2,6 +2,15 @@
 
 Multivariate time-series anomaly detection (TSAD) benchmarks are used to attribute gains from graph networks, channel attention and physical constraints to cross-variable information. A benchmark can test that attribution only if it supplies enough events that distinguish a structure-aware detector from a marginal reference. Even an accurately labelled cross-channel fault can show marginal changes that both detectors can exploit. Prior critiques identify metric inflation \cite{kim2021rigorous,wu2021benchmarks}, sensitivity to anomaly sparsity \cite{sehili2024fancy,huet2022local} and the need for event-level evaluation \cite{liu2023smoothing,bhattacharya2024unbiased}. We ask whether the evaluation has sufficient resolution for a specified detector contrast.
 
+Figure~\ref{fig:motivation} illustrates the distinction on one realised trajectory.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_motivation.pdf}
+\caption{Two 100-row interventions (shaded) on independent v2 trajectory 0. The same channels and amplitude scale reveal a shift in channel 8. In the structural event only cross-channel innovation covariance changes. The circles and crosses coincide for all 20 model variances $\Sigma_{ii}/(1-a_i^2)$; the Gaussian means and scalar AR coefficients also agree. Sample paths fluctuate under this common marginal law. Source: frozen independent-trajectory manifest, series 0.}
+\label{fig:motivation}
+\end{figure}
+
 None of the admitted public-benchmark cells supports a five-percentage-point gain over the marginal reference. On independent trajectories with a purely cross-variable covariance intervention, a likelihood-ratio oracle matched to the intervention clears that target. The interval for a prespecified single-channel control excludes it.
 
 Our contribution is the detector-exclusive gain estimand, the design rules linking

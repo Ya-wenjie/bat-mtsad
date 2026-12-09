@@ -1,0 +1,21 @@
+{
+  "file": "142_CATSv2_id_5_Sensor_tr_30704_1st_30804.csv",
+  "model": "CATCH(AAAI 2024, official vendor)",
+  "device": "cuda",
+  "train_end": 30704,
+  "n": 350000,
+  "dim": 17,
+  "window": 64,
+  "stride": 16,
+  "epochs": 3,
+  "lr": 0.0001,
+  "loss_history": [
+    0.13221308990286387,
+    0.06993339913809722,
+    0.04985347828032577
+  ],
+  "elapsed_seconds": 20.712785005569458,
+  "seed": 0,
+  "vendor": "experiments/P126C0B_.../vendor/CATCH-master (unmodified)",
+  "OpenOnlineTSAD_commit": "4c8714d1871c88bca12fd377a065416ee9823730"
+}

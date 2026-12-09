@@ -1,0 +1,19 @@
+{
+  "file": "171_SWaT_id_1_Sensor_tr_3749_1st_9522.csv",
+  "model": "CATCH(AAAI 2024, official vendor)",
+  "device": "cuda",
+  "train_end": 3749,
+  "n": 14996,
+  "dim": 66,
+  "window": 64,
+  "stride": 16,
+  "epochs": 1,
+  "lr": 0.0001,
+  "loss_history": [
+    0.07922682353170403
+  ],
+  "elapsed_seconds": 3.041865587234497,
+  "seed": 0,
+  "vendor": "experiments/P126C0B_.../vendor/CATCH-master (unmodified)",
+  "OpenOnlineTSAD_commit": "4c8714d1871c88bca12fd377a065416ee9823730"
+}

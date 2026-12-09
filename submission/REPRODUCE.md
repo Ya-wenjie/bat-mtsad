@@ -43,3 +43,22 @@ assert x.shape == (6470,)
 ```
 
 To reconstruct the v1 observations for use with the dataset loader, run `python -m bench_mps.build` from this directory. The manifest records the shared VAR background design and seed. Then `from bench_mps import load` followed by `ds = load()` opens the dataset, `ds[0]` gives the first series and labels, and `ds.score("cond", 0)` reads the aligned score. Conditional-residual zeros off the scoring grid are placeholders. Use eligible endpoints for calibration. The independent v2 confirmation has its own design and manifest.
+
+## Submission 1.1 figures
+
+From the **repository root**, use Python with NumPy, pandas, SciPy and Matplotlib 3.8 or newer. These commands render the seven numbered figures to SVG, vector PDF and 600 dpi PNG.
+
+```sh
+python manuscripts/is/figures/trajectory_figures.py
+python manuscripts/is/figures/make_figures.py --control-only
+python manuscripts/is/figures/make_figures.py --confirmation-only
+python experiments/plot_joint_power.py --from-archive
+```
+
+Editable masters accompany the exports in `manuscripts/is/figures/`. To rebuild a master from its SVG, install python-pptx, svglib and reportlab, place the original project PowerPoint template under Desktop, and run `python experiments/editable_bat_plots.py FIGURE_STEM`. Quantitative figures use template slide 13.
+
+The adjacent `source/` directory holds the SWaT and independent-v2 plotting extracts, the 14-cell endpoint audit and the 120 trajectory sensitivity rows. To extract independent v2 scores and observations again, run `python experiments/figure_v2_replay.py`. It uses the manifest seeds and frozen thresholds, checks trajectory fingerprints and reconciles the original exclusive hits. Exact binary fingerprints depend on the original numerical environment.
+
+For the public-cell audit, supply the original TSB-AD-M CSV files under `external_data/tsb_ad/datasets/TSB-AD-M/` and run `python experiments/figure_endpoint_audit.py`. The seven base CATCH score files, metadata and per-file count tables are included. Common endpoints are the intersection of finite scores at the same observation row. Point budgets pool benign evaluation rows. Window counts use the original audit intervals and record how many contain a shared endpoint.
+
+Build from `manuscripts/is/` with `latexmk -pdf main.tex` and `latexmk -pdf main_blind.tex`.

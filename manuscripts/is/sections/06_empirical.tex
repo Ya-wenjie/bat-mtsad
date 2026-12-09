@@ -13,7 +13,7 @@ block. A guard of 128 rows protects benign windows from neighbouring events. Arc
 scores have bounded look-ahead from overlapping windows, so we trim calibration endpoints
 whose receptive fields would leave the block. GDformer used evaluation inputs for checkpoint
 selection. GDN's benign point-alarm rates remained far above budget after alignment and temporal
-separation were verified. The saved GDN implementation also includes the current target row in its scoring window, although its training windows predict the next row. These cells are diagnostic (Appendix~\ref{app:audit}).
+separation were verified. The saved GDN implementation also includes the current target row in its scoring window, although its training windows predict the next row. These cells are diagnostic (\ref{app:audit}).
 
 \input{sections/training_summary}
 \input{sections/budget_summary}
@@ -24,28 +24,24 @@ separation were verified. The saved GDN implementation also includes the current
 \input{sections/main_effects}
 \input{sections/adequacy_table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.83\linewidth]{figures/fig2_verdicts_p2.pdf}
-\caption{Claim verdicts by detector family among admitted cells. Source: master audit.}
-\label{fig:verdicts}
-\end{figure}
+\paragraph{Sensitivity to file count}
+Of the eight comparisons with at least ten contributing files, VAR-residual on GHL and SMD and conditional residual on SMAP exclude five points. VAR-residual on Exathlon, MITDB, SMAP and SVDB and conditional residual on SMD remain undecided. Table~\ref{tab:main} reports all 14 comparisons.
 
 \subsection{Structural prevalence and detection floors}\label{sec:prevalence}
 
 A non-significant KS test leaves marginal equality unresolved and cannot distinguish per-channel temporal changes from joint changes. We use the maximum per-variable KS statistic, mean autocorrelation difference over lags 1--3 and the dimension-normalised Frobenius norm of correlation change. The cutoffs use the 95th percentile of length-matched benign windows when at least 20 are available and fixed thresholds otherwise.
 
 Among 251 segments across five benchmarks, 62 are marginal, 19 temporal, 22 structural (8.8\%),
-five mixed and 143 uncertain. The pooled single-criterion estimates span 2.0--3.2\%. SMD, SWaT and
+five mixed and 143 uncertain. More than half remain unclassified, leaving the true structural proportion partially identified. The roughly 2--9\% span describes variation across classification rules; it does not estimate the true proportion or bound it. The pooled single-criterion estimates span 2.0--3.2\%. SMD, SWaT and
 CATSv2 have 16, 5 and 1 structural segments under the three-criterion rule and zero under the single
-criterion. Section~\ref{sec:power} gives the hit-rate contrast needed to translate prevalence into gain. For scale we show prevalence alongside the labelled-probability floors for admitted VAR-residual cells (Table~\ref{tab:floors}, Figure~\ref{fig:floors}).
+criterion. Section~\ref{sec:power} gives the hit-rate contrast needed to translate prevalence into gain. We give the absolute floors for VAR-residual and the corresponding gain curves for all admitted cells (Table~\ref{tab:floors}, Figure~\ref{fig:floors}).
 
 \input{sections/floors_table}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig1_floors_vs_prevalence.pdf}
-\caption{Detection floors at 80\% power and $\alpha=0.05$. Bars give VAR-residual floors from the master audit. Parentheses give labelled counts. Dots show strict-criterion prevalence for the four benchmarks with measurements. The band spans pooled single- and three-criterion estimates (2.0--8.8\%).}
+\includegraphics[width=\linewidth]{figures/fig_detectable_gain.pdf}
+\caption{Minimum detectable exclusive gain $100(p^*-\pi_{\rm plan})$ against zero, in percentage points. Each curve holds its cell's benign-window count and planning rate fixed while varying the labelled count on a log scale. Dots mark observed counts. Power is 80\% for the one-sided Fisher test at 5\% under independent binomial sampling. Lines connect computed designs. Source: master cell counts.}
 \label{fig:floors}
 \end{figure}
 
@@ -83,9 +79,9 @@ equally within its group. Two-file intervals have limited resolution. A constant
 distribution supplies no claim verdict beyond undecided. Fisher and McNemar checks below
 use independent-unit assumptions and serve as descriptive references when events cluster.
 
-Detector-exclusive gains can coexist with losses to the reference. The segment net difference
+Exclusive gain alone cannot establish overall performance. On SVDB, VAR-residual wins 377 labelled segments exclusively but loses 502 to the reference. The segment net difference
 is $(S_{\mathrm{only}}-M_{\mathrm{only}})/m$. Subtracting the corresponding difference on
-benign windows gives the benign-adjusted net gain. The two-sided McNemar calculation
+benign windows gives $\Delta_{\rm net}=(S_{\rm only}-M_{\rm only})/m-(S_{\rm only,B}-M_{\rm only,B})/n$. The two-sided McNemar calculation
 uses the segment discordances \cite{mcnemar1947}.
 
 \begin{table}[htbp]
@@ -96,10 +92,12 @@ uses the segment discordances \cite{mcnemar1947}.
 \resizebox{\linewidth}{!}{\input{sections/netgain_table}}
 \end{table}
 
-\paragraph{Same-backbone reference.}\label{sec:samebackbone}
+\paragraph{Same-backbone reference}\label{sec:samebackbone}
 \input{sections/same_backbone}
 
 \subsection{Sensitivity analyses on the archived protocol}
+
+At frozen thresholds we restricted both detectors to shared finite rows in each comparison window. This post-hoc sensitivity check leaves the four conditional-residual cells unchanged (both streams score at $127+8k$). VAR-residual uses $128+8k$, leaving no exact common endpoints in its eight cells. CATCH supplies row-level scores. On the common grid its exclusive gain was $3/57-8/59=-0.083$ (a loss of 8.3 percentage points) on CATSv2 and $0/30-0/21=0$ on SWaT; two labelled and one benign SWaT windows lacked a shared endpoint. Among all common benign evaluation rows, the realised CATCH/reference alarm rates were 0.73/70.40\% and 11.19/99.43\%, respectively. The release gives labelled and benign endpoint counts for each cell.
 
 Archived comparisons illustrate how point AUC, event F1 and raw exclusive counts can
 rank detectors differently. In a separate smoothing control, applying the same aggregation
