@@ -31,11 +31,13 @@ def rank_covariances(windows):
     return cov
 
 
-def rank_lr_score(x, calibration):
+def rank_lr_score(x, reference_rows, shrinkage=0.):
     ends = np.arange(WINDOW, len(x) + 1, STRIDE) - 1
     windows = np.lib.stride_tricks.sliding_window_view(x, WINDOW, axis=0)[::STRIDE].transpose(0, 2, 1)
     cov = rank_covariances(windows)
-    reference = cov[(ends >= calibration.start) & (ends < calibration.stop)].mean(axis=0)
+    if shrinkage:
+        cov = (1 - shrinkage) * cov + shrinkage * np.eye(x.shape[1])
+    reference = cov[(ends >= reference_rows.start) & (ends < reference_rows.stop)].mean(axis=0)
     trace = np.einsum("ij,tji->t", np.linalg.inv(reference), cov)
     score = np.full(len(x), np.nan)
     score[ends] = WINDOW * (trace - x.shape[1] + np.linalg.slogdet(reference)[1]
@@ -119,4 +121,7 @@ def main():
 
 
 if __name__ == "__main__":
+    from window_control import main as window_control
+
     main()
+    window_control()

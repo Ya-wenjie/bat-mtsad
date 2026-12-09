@@ -26,12 +26,12 @@ results/            the CSV tables the paper's numbers come from
 ```bash
 pip install -r requirements.txt
 
-# Build v1 if the series are absent, then reproduce the five-row verification.
+# Build v1 if the series are absent, then reproduce the six-row verification.
 python -m bench_mps.build
 python experiments/bench_mps/validity_v1.py
 ```
 
-The verifier writes the five detector rows and their per-series counts under
+The verifier writes the six detector rows and their per-series counts under
 `results/master/`. It computes Rank-LR and VAR-res from the series and reads the
 archived conditional-residual, CATCH and GDformer scores. The earlier
 `bench_mps.verify` command and its JSON describe the historical analysis.
@@ -86,6 +86,13 @@ see would repeat the failure the paper documents.
   exclude it. Cond-res is undecided at +6.1 points (95% interval +4.7 to +7.7).
   GDformer and Rank-LR are diagnostic. Rank-LR detects 360/360 structural segments
   and alarms exclusively on 361/840 matched benign windows.
+* Window Rank-LR set both thresholds on guard-banded benign calibration windows.
+  Its joint-exclusive rate rose from 548/65,400 (0.84%) in calibration to
+  240/840 (28.6%) on evaluation. It detected 178/360 structural segments and
+  had 133/960 exclusive labelled hits. The gain was -14.7 points (descriptive
+  95% series-bootstrap interval -16.4 to -13.1). This budget failure is diagnostic.
+  The calibration audit and held-out counts are in the two
+  `results/master/bench_mps_window_*.csv` files.
 
 ## Licence and citation
 
