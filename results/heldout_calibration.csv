@@ -1,0 +1,15 @@
+dataset,files,segments,windows,X,K,A_rate,M_rate,budget_pass,delta,ci_lo,ci_hi,verdict
+Exathlon,27,118,59,0,2,0.0,0.0,True,-0.0339,-0.1275,0.0144,excluded
+SMAP,27,34,33,0,1,0.0,0.0,True,-0.0303,-0.1752,0.0993,undecided
+LTDB,5,523,85,137,23,0.0032,0.0042,True,-0.0086,-0.1237,0.0882,undecided
+GECCO,1,4,8,0,0,0.0,0.0,True,0.0,-0.403,0.6043,undecided
+GHL,25,54,33,0,0,0.0,0.0,True,0.0,-0.1298,0.0828,undecided
+PSM,1,25,33,0,0,0.0,0.0,True,0.0,-0.1299,0.1658,undecided
+OPPORTUNITY,8,11,11,0,0,0.0,0.0,True,0.0,-0.3216,0.3216,undecided
+Daphnet,1,6,1,0,0,0.0,0.0,True,0.0,-0.9455,0.4951,undecided
+SWaT,2,33,10,0,0,0.0,0.0,True,0.0,-0.3445,0.1302,undecided
+SMD,22,98,103,2,1,0.0092,0.0108,True,0.0107,-0.043,0.0699,undecided
+MITDB,13,197,90,18,4,0.0027,0.0078,True,0.0469,-0.0328,0.1065,undecided
+SVDB,31,2113,891,348,81,0.004,0.0036,True,0.0738,0.0475,0.0981,undecided
+CATSv2,6,69,41,16,4,0.0011,0.0249,False,0.1343,-0.0345,0.2711,undecided
+MSL,9,12,12,3,0,0.0,0.0,True,0.25,-0.1025,0.5717,undecided

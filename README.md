@@ -128,3 +128,13 @@ The v2 oracle uses the generating parameters to detect a purely cross-variable c
 ## Licence and citation
 
 MIT for the code; the benchmark data are released under CC BY 4.0. See `LICENSE` and `CITATION.cff`.
+
+## Held-out benign calibration (added after the final audit)
+
+The frozen thresholds put the marginal reference above 70% of held-out benign endpoints on two
+benchmarks, which invalidates a matched-budget comparison. 
+esults/heldout_calibration.csv reports the
+re-run with each file's benign runs split into a calibration half and an evaluation half: both streams
+return to 0.000-0.025, thirteen of fourteen benchmarks satisfy the two-sided budget rule, and the
+conclusion is unchanged (no benchmark supports a five-point gain; SVDB comes closest at 0.074
+[0.047, 0.098]). The analysis is nalysis/heldout_budget_analysis.py.
