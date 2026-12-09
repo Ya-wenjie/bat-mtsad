@@ -1,0 +1,59 @@
+{
+  "time_utc": "2026-12-09T07:46:58.548194+00:00",
+  "openonlinetsad_commit": "4c8714d1871c88bca12fd377a065416ee9823730",
+  "release": "bb52520603b788f342697860cf5cb4f0874480f8",
+  "code_sha256": {
+    "work\\v3_rootcause\\confirmation.py": "78db82a01ac051d117b300f576885475a40a949195992f0660bdc30cfc3651f1",
+    "work\\v3_rootcause\\audit.py": "f716d14fa9aa395a58abf57cacc92f998e423e453d5a964459feb0029fc0190c",
+    "release\\experiments\\benchmark_adequacy_test.py": "b7b725fb94d672042a006cf728c46df0bcf7018392321f8e57e4264143f66e63",
+    "release\\experiments\\bench_mps\\build_bench_mps.py": "9d5fddcb621a23a1f51d1188c7add19abb1e9c7215b512b87dc9c11f86f3dd4d",
+    "release\\prototypes\\build_bench_mps_v2.py": "0799522ebcb9c81819e82a9088abbef91778854db7fe243b7ae5acb475e1bf70",
+    "experiments\\bench_mps\\oracle_known_parameters.py": "316bda7255776ea8aa9c5abbaa288a1fcab8c1fb4e27676c6131b4f9404d8486"
+  },
+  "historical_matrix_seed": 20261209,
+  "innovation_model": "same fixed v3 VAR, independent innovations per seed",
+  "v3_train_seed": 720000,
+  "v3_calibration_seeds": [
+    730000,
+    730031
+  ],
+  "v3_dev_seed_start": 740000,
+  "v3_test_seed_start": 760000,
+  "v3_intervention_seed_offset": 1000,
+  "v3_test_size": 240,
+  "v2_test_size": 120,
+  "oracle_seeds": "810000+1000*j+i for parameter, training, calibration, innovations, injections respectively",
+  "endpoints": "v3 127+8k, 128 observations. v2 LRT and fixed channel daily with AR lookback 128. BAT marginal original stride.",
+  "windows": "[a,b), original seven gap windows, guard=max(128, raw lookback), first event truncated at 2969. Include nuisance in primary totals.",
+  "threshold": "strict > 99th percentile normal endpoints; v3 pooled 32 independent calibration slices [2069,2841), v2 one independent normal path per parameter draw, same slice",
+  "v3_cutoffs": [
+    1.6913476562499996,
+    0.4762524862491305
+  ],
+  "repair_cutoffs": [
+    1.712890625,
+    0.5021682119253054
+  ],
+  "alpha": 0.05,
+  "delta_min": 0.05,
+  "target_power": 0.8,
+  "power": {
+    "independent_dev": 120,
+    "planned_test": 240,
+    "trials": 500,
+    "cluster_bootstraps": 4000,
+    "seed": 17210,
+    "development_gain": 0.010565476190476198,
+    "dev_benign_rate": 0.040476190476190464,
+    "support_trials": 0,
+    "claim_power": 0.0,
+    "mc_se": 0.0,
+    "target": 0.8,
+    "target_met": false,
+    "openonlinetsad_commit": "4c8714d1871c88bca12fd377a065416ee9823730"
+  },
+  "primary": "A-only labelled/all labelled minus A-only benign/all benign against historical smooth_marginal. Admission K/n <= .30.",
+  "interval": "whole trajectory percentile bootstrap, 4000 draws, seed 17209. Require lower > .05 for support; upper < .05 excludes.",
+  "stop": "one v3 test. If unsupported, one v2 known-parameter oracle positive-control test. Single-channel comparisons secondary. Decision applies to last primary route evaluated; route-specific nominal intervals.",
+  "oracle": "original v2 parameter law, 4/4 alternating, continuous diagonal AR with innovation covariance switch, fixed-channel 0 mean absolute standardized innovations; observation shifts on 3 channels of marginal events"
+}

@@ -1,0 +1,45 @@
+\section{BENCH-MPS}\label{sec:bench_mps}\label{sec:benchmps}
+
+\subsection{Design}\label{sec:benchdesign}
+
+BENCH-MPS v1 comprises 120 intervention draws on the same 6470-observation stationary VAR(1) trajectory (20 variables, spectral radius 0.70, sparse cross-variable coupling). The 960 segments each span 100 observations. The 600 marginal segments add 2--4 standard deviations to three variables. The 360 structural segments permute values within each of three variables, preserving each segment's per-variable multiset while disrupting coupling. Distribution-based per-channel tests such as KS cannot detect that intervention from the marginal distributions alone. Per-channel forecasters and sequence autoencoders can detect changes to temporal order.
+
+Each series has a 15\% chance of receiving two unlabelled nuisance bursts in benign stretches to induce a non-degenerate benign rate. All detectors use a 900-observation benign calibration split immediately after the training prefix. Labelled segments start 1000 observations after the prefix ends.
+
+\subsection{Verification}\label{sec:trained_on_benchmps}
+
+Version 3 repeats the v1 construction on a fresh VAR trajectory shared by twice as many series, with the same intervention mix and calibration split. We resample whole series to estimate gain intervals conditional on each version's trajectory in Table~\ref{tab:benchmps}.
+Both v3 detectors and the five original v1 rows set thresholds using scored endpoints in the declared calibration split. For each v3 series we verified the stored conditional placeholders were zero, masked their positions and computed the 99th percentile over the remaining calibration endpoints. Labelled windows use eligible score endpoints
+after the evaluation buffer. GDformer is diagnostic because checkpoint selection used
+evaluation inputs.
+
+Rank-LR scores the same right-aligned 128-row windows at stride eight as the marginal comparator. Within each window we replace each channel by its normal scores $\Phi^{-1}((r-1/2)/128)$, where $r$ is the within-channel midrank. Let $C$ be their correlation matrix with a $10^{-6}$ diagonal ridge and $R$ the mean of these matrices over eligible calibration endpoints. The Gaussian covariance likelihood-ratio score is
+\[
+128\{\operatorname{tr}(R^{-1}C)-d+\log|R|-\log|C|\},
+\]
+where $d$ is the number of channels. Within a window, strictly increasing transformations of individual channels preserve ranks, and joint row permutations preserve $C$. The score therefore measures simultaneous dependence without using the order of those rows. We threshold at the calibration 99th percentile and apply the same marginal comparator, guard band and length-matched benign windows as for conditional residuals.
+
+For Window Rank-LR, we pool every 100-row window with a 128-row guard on both sides inside the benign calibration block. We first set the marginal cutoff on window maxima, then set the joint cutoff on maxima from windows missed by the marginal reference. Both budgets allow alarms on at most 1\% of \emph{all} calibration windows. A strict cutoff excludes ties. The windows overlap and share a background across series.
+
+We checked transfer between two consecutive calibration halves, each with its own guards. The original covariance reference, estimated on the first half, yielded exclusive alarms on every eligible window in the second half. This exceeded the 5\% tolerance. We therefore estimated the reference on the training prefix and shrank each rank correlation matrix 10\% toward the identity. We froze this choice, reset both cutoffs using the full calibration block and applied them to evaluation.
+
+\input{sections/bench_mps_table}
+
+\input{sections/bench_gain_summary}
+
+\subsection{A variant preserving the marginal temporal law}\label{sec:v2}
+
+For $x_t=Ax_{t-1}+\varepsilon_t$, let $\varepsilon_t$ switch from $\mathcal N(0,\Sigma_0)$ to $\mathcal N(0,\Sigma_1)$ inside a segment, with identical diagonals and $\Sigma_1\ne\Sigma_0$. The stationary covariance satisfies $\Sigma_x=A\Sigma_xA^\top+\Sigma$. Cross-variable entries of $A$ can transmit the innovation covariance change into marginal variances. For diagonal $A$, the marginal variance is $\Sigma_{ii}/(1-a_i^2)$ and the intervention preserves each variable's law. Within a structural segment the intervention preserves the single-channel law through its final row. In the original prototype, at exit the generator resumes the saved background trajectory, which can introduce a boundary discontinuity. The oracle and control count right-aligned alarms only inside the labelled segment. The pooled standard-deviation ratios of the prototype range from $0.91$ to $1.09$, without a systematic shift.
+
+The known-parameter oracle scores right-aligned 128-row windows of the true innovations
+$z_t=x_t-Ax_{t-1}$ using the Gaussian log likelihood ratio
+$\tfrac12\sum_t[z_t^\top(\Sigma_0^{-1}-\Sigma_1^{-1})z_t+\log|\Sigma_0|-\log|\Sigma_1|]$.
+A fixed-channel control uses the smoothed absolute standardized innovation of channel one.
+For both detectors, each evaluated endpoint uses only post-calibration observations. This shortens the eligible portion of the first segment in each series.
+\input{sections/oracle_summary}
+
+\subsection{Positive control on independent trajectories}
+
+The confirmatory v2 construction propagates the state continuously across both boundaries of the covariance intervention. Its structural segments change only cross-variable dependence, whereas the permutation in the released v1 benchmark can also change temporal order within a channel. We fixed the protocol before evaluation and resampled whole independent trajectories for each 95\% interval.
+
+The oracle alone hit 281 of 960 labelled segments and 134 of 840 benign windows, giving a benign exclusive rate of 16.0\%, below the 30\% admission ceiling. Across 120 v2 trajectories, the oracle gained 13.3 percentage points over the BAT marginal reference (interval $[9.7,16.8]$) and 21.2 points over the fixed single-channel detector ($[17.2,25.0]$). Both lower bounds exceed five points. Against the BAT reference, the single-channel control yielded $-6.6$ points ($[-9.5,-3.6]$), excluding the target. The oracle requires the true transition and innovation parameters. Its role is a theoretical positive control showing that the test can substantiate a five-point gain under a matched intervention. For the deployable conditional residual on 240 independent v3 trajectories, the gain over BAT was 1.1 points ($[-0.2,2.3]$), also excluding the target.

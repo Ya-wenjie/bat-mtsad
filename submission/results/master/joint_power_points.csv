@@ -1,0 +1,15 @@
+family,dataset,m,n
+VAR-res,CATSv2,64,67
+VAR-res,Exathlon,105,99
+VAR-res,GHL,52,53
+VAR-res,MITDB,196,179
+VAR-res,SMAP,31,58
+VAR-res,SMD,89,167
+VAR-res,SVDB,2071,1662
+VAR-res,SWaT,32,22
+Cond-res,CATSv2,64,67
+Cond-res,SMAP,31,58
+Cond-res,SMD,89,167
+Cond-res,SWaT,32,22
+CATCH,CATSv2,57,59
+CATCH,SWaT,32,22

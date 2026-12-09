@@ -1,0 +1,21 @@
+At the conditional residual's observed benign count of 0/840,
+the upper planning rate is 0.0036. The independent-binomial calculation gives
+$m^\ast=65$ labelled segments for a five-point gain, compared with the 960 available.
+The conditional residual detected 61 of 360 structural segments. Of these, 59 were exclusive
+to it. Every exclusive labelled hit fell on a structural segment, so its gain equals
+structural share times exclusive structural recall, less the exclusive benign rate, giving
+$(360/960)(59/360)-0/840=0.061$.
+The interval spans the target. Rank-LR detected 360 of 360 structural segments,
+of which 221 were exclusive. Its exclusive benign rate of 361/840
+(43.0\%) exceeds the admission ceiling. Window Rank-LR achieved 0.84\% exclusive benign alarms in calibration.
+On evaluation it detected 178 of 360 structural segments, with 133/960
+exclusive labelled hits and 240/840 exclusive benign hits (28.6\%).
+The calibration budget failed to transfer. No v1 detector supports the five-point gain.
+
+To resolve the v1 estimate above the target, the approximate half-width must be smaller than the
+gap between the two. With $p=0.061$, zero exclusive benign alarms and independent
+segments, $1.96\sqrt{p(1-p)/m}<p-0.05$ requires about 1800 segments.
+This precision calculation motivated 1920 segments in v3. The earlier planning minimum of
+65 concerns power to detect a five-point gain above the benign rate.
+On the fresh v3 trajectory, the conditional residual's exclusive rates were 428/1920 on labelled
+segments and 702/1680 on benign windows. The 41.8\% benign rate exceeds the admission ceiling, so the interval is descriptive.

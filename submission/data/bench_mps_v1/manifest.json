@@ -1,0 +1,25 @@
+{
+  "name": "BENCH-MPS v1",
+  "purpose": "a benchmark with enough marginal-preserving structural anomalies to test relational / structure-aware claims, which the 12 mainstream benchmarks cannot do",
+  "generator": "experiments/bench_mps/build_bench_mps.py",
+  "source_background": "stationary VAR(1), d=20, phi=0.6, random sparse off-diagonal coupling",
+  "n_series": 120,
+  "segments_per_series": 9,
+  "segment_length": 100,
+  "window_for_detection": 128,
+  "guard_between_segments": 356,
+  "structural_prevalence_p1": 0.4,
+  "n_rows_per_series": 6470,
+  "nuisance_bursts_per_series": 2,
+  "nuisance_series_probability": 0.15,
+  "nuisance_sigma": 0.35,
+  "seed": 20261206,
+  "totals": {
+    "segments": 960,
+    "structural": 360,
+    "marginal": 600,
+    "nuisance_bursts": 20
+  },
+  "labels": "label=1 inside labelled segments; nuisance bursts are NOT labelled (they set the null)",
+  "construction_note": "structural segment = 3 columns permuted among themselves (each column's multiset unchanged -> all per-channel marginal statistics are blind); marginal segment = 2-4 sigma shift on 3 columns"
+}

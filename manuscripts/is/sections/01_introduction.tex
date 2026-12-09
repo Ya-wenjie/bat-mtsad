@@ -1,0 +1,12 @@
+\section{Introduction}\label{sec:intro}
+
+Multivariate time-series anomaly detection (TSAD) benchmarks are used to attribute gains from graph networks, channel attention and physical constraints to cross-variable information. A benchmark can test that attribution only if it supplies enough events that distinguish a structure-aware detector from a marginal reference. Even an accurately labelled cross-channel fault can show marginal changes that both detectors can exploit. Prior critiques identify metric inflation \cite{kim2021rigorous,wu2021benchmarks}, sensitivity to anomaly sparsity \cite{sehili2024fancy,huet2022local} and the need for event-level evaluation \cite{liu2023smoothing,bhattacharya2024unbiased}. We ask whether the evaluation has sufficient resolution for a specified detector contrast.
+
+None of the admitted public-benchmark cells supports a five-percentage-point gain over the marginal reference. On independent trajectories with a purely cross-variable covariance intervention, a likelihood-ratio oracle matched to the intervention clears that target. The interval for a prespecified single-channel control excludes it.
+
+We make three contributions. We formulate structural gain as the difference between detector-exclusive
+rates on labelled and benign windows and derive its detection adequacy under an independent sampling
+model (Section~\ref{sec:formulation}). We design an audit with disjoint calibration, guard-banded
+length matching and file-level claim intervals (Sections~\ref{sec:procedure} and \ref{sec:experiments}).
+We build BENCH-MPS to test detector-specific gains under controlled interventions and include a
+positive control on independent trajectories that preserves each channel's temporal law (Section~\ref{sec:bench_mps}).

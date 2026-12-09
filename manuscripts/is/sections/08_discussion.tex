@@ -1,0 +1,16 @@
+\section{Discussion and limitations}\label{sec:discussion}
+
+Detection adequacy describes the power available for a specified gain. The claim verdict
+can remain undecided even in a well-powered design because the observed estimate and its
+interval determine the evidence. Planning power uses independent Bernoulli sampling, an
+approximation when segments cluster within files. The resampling intervals depend on the
+number of independent files, which is small in several public comparisons.
+
+A common nominal point budget can yield different held-out alarm rates and different
+window alarm probabilities. Reporting both exposes budgets that transfer poorly from
+calibration to evaluation. In BENCH-MPS v1 the sample size suffices at the conditional residual's planning rate,
+yet its exclusive structural recall leaves the interval spanning the target. Rank-LR recovers every
+structural segment, but its exclusive alarm rate is higher on matched benign windows than on labelled
+segments. Calibrating the regularised score on window maxima also left its held-out exclusive benign rate above its labelled rate.
+
+The original v3 design met its planned segment count, yet repeating interventions on one background invalidated the conditional-residual comparison. Removing every injection left all 702 exclusive benign hits at three positions on that trajectory (236, 233 and 233 hits). Holding the evaluation windows and scores fixed and changing only the calibration source removed all 702. On independent benign calibration trajectories, 10.37\% of endpoints exceeded the historical conditional-residual cutoff against a nominal 1\% budget. Repeated draws thus counted the same ordinary stretches many times, and the cutoff estimated on one trajectory failed to transfer at its nominal rate. The independent confirmation establishes the oracle result for the specified covariance intervention. Generalisation across dimensionality, persistence and industrial dynamics remains open.

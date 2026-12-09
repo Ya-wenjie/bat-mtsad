@@ -1,0 +1,23 @@
+\section{Why each component is necessary}\label{sec:necessary}
+
+\subsection{Failure cases and positive control}
+\label{sec:matching}\label{sec:guardfail}\label{sec:jeffreysfail}\label{sec:positivecontrol}
+
+A disparity in realised row-alarm budgets can inflate exclusivity.
+With $G=0$, adjacent benign windows can inherit the injected signal (Lemma~\ref{lem:guard}).
+Treating zero observed benign hits as a known zero null makes any hit seem decisive.
+Using the full benign sample alongside the segment sample retains the uncertainty in that estimate.
+
+The positive control adds one unlabelled covariance-disrupting perturbation per series to
+the BENCH-MPS VAR background. Figure~\ref{fig:control} compares the observed exclusive rate with the
+power floor and gives the one-sided Fisher $p$-values. The same $(X,m,K,n)$ counts support both
+calculations, with $\pi_{\mathrm{plan}}$ used for the floor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.84\linewidth]{figures/fig3_positive_control.pdf}
+\caption{Positive control at seven injected structural fractions $s$. Each has $m=240$ and $n=280$.
+The lower panel gives Fisher $p$-values; the upper panel puts observed rates and power floors on
+the same probability scale. Source: nuisance-control counts in \texttt{positive\_control\_fisher.csv}.}
+\label{fig:control}
+\end{figure}

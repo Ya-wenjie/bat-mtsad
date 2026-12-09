@@ -1,0 +1,212 @@
+%% Section 3 for the Information Sciences manuscript (Elsevier elsarticle).
+%% Compile as part of manuscripts/is/main.tex; requires amsmath, amsthm, booktabs.
+\section{Problem formulation and the adequacy test}\label{sec:formulation}
+
+A structure-aware score uses the joint behaviour of several variables. A marginal score evaluates each variable against its own history. We assess whether a benchmark can resolve a specified gain for a fixed pair of detectors. Every table uses the target
+$(\alpha,\delta_{\min},1-\beta)=(0.05,0.05,0.80)$ for BAT decisions; sensitivity analyses identify their alternative settings.
+
+\subsection{Notation and the benchmark object}\label{sec:notation}
+
+\begin{definition}[Labelled benchmark]\label{def:benchmark}
+A benchmark over $N$ observations is a pair $(\mathbf{X},\mathbf{y})$ with
+$\mathbf{X}=\{x_t\}_{t=1}^{N}$, $x_t\in\mathbb{R}^{d}$, and $\mathbf{y}\in\{0,1\}^{N}$.
+Its \emph{segment set} is $\mathcal{S}=\{S_1,\dots,S_m\}$, where each $S_j=[a_j,b_j)$ is a maximal
+run of unit labels, and its \emph{benign set} $\mathcal{B}$ is the family of maximal zero runs.
+We write $m=|\mathcal{S}|$ and $\ell_j=b_j-a_j$.
+\end{definition}
+
+We fit on a declared training prefix. The audit calibrates on scores supported by the next 900 rows, leaving a buffer before evaluation. Temporal partitioning can change subsequence anomaly evaluation \cite{hespeler2025temporal}. Public calibration blocks may contain labelled events. The block is fixed by row index, and labels are used only for the audit.
+
+\begin{definition}[Detector, alarm set, matching]\label{def:alarms}
+Let $A$ be a detector with scores $s_A(1),\dots,s_A(N)$. For an alarm budget $\rho\in(0,1)$, its
+threshold is $\tau_A(\rho)=Q_{1-\rho}\{s_A(t): t\in\mathcal{C}\}$, where $\mathcal{C}$ is the
+calibration region given by the threshold rule and $Q$ denotes the empirical quantile. Its alarm
+set is $\hat{\mathcal{A}}_A(\rho)=\{t: s_A(t)>\tau_A(\rho)\}$.
+Two detectors $A$ and $B$ are \emph{nominally matched at budget $\rho$} if both thresholds are
+taken at the same $\rho$ under the same rule.
+\end{definition}
+
+Comparable budgets limit artefacts from unequal alarm coverage, such as allowing $10\%$ of rows for one detector and $1\%$ for the other. The realised rates on held-out benign observations measure how well the nominal calibration transfers.
+
+\begin{definition}[Structure-only segment]\label{def:sonly}
+Let $A$ be the structure-aware detector and $M$ the marginal reference, both nominally matched at
+budget $\rho$. A labelled segment $S_j$ is \emph{structure-only} if
+$\hat{\mathcal{A}}_A(\rho)\cap S_j\neq\emptyset$ and
+$\hat{\mathcal{A}}_M(\rho)\cap S_j=\emptyset$. We write $\mathcal{S}^{\ast}$ for the set of such
+segments and $p=\Pr[S_j\in\mathcal{S}^{\ast}]$ for their detector-exclusive probability, and $X=|\mathcal S^\ast|$.
+\end{definition}
+
+A marginal-preserving anomaly leaves each variable's marginal distribution unchanged. A cross-channel-only anomaly also preserves each variable's temporal law while changing the joint law. A detector-exclusive event is defined by the detector pair. A variance or autocorrelation change can evade a smoothed z-score while triggering a joint model even when it is visible to a one-channel temporal model. We use \emph{structure-only} for detector exclusivity and examine the same-backbone readout comparison in Section~\ref{sec:samebackbone}.
+
+\subsection{The null model}\label{sec:null}
+
+The detector-exclusive frequency on matched benign windows estimates the null rate.
+
+\begin{definition}[Length-matched benign windows with guard band]\label{def:windows}
+Let $\bar{\ell}=\mathrm{median}_j\,\ell_j$ and let $G\ge 1$ be a guard-band width. For each benign
+run $B=[u,v)\in\mathcal{B}$ with $v-u\ge \bar{\ell}+2G$, define the window
+$W_B=[u+G,\,u+G+\bar{\ell})$. Write $\mathcal{W}$ for the family of such windows and
+$n=|\mathcal{W}|$. The window $W_B$ is \emph{structure-only} if it contains at least one alarm of
+$A$ and none of $M$.
+\end{definition}
+
+When $G<W$, a structural score can incorporate observations from an adjacent labelled segment.
+
+\begin{lemma}[Guard-band contamination]\label{lem:guard}
+Let $W$ be the number of preceding observations the structural statistic uses, let $m$ be the number of
+labelled segments and $n$ the number of benign comparison windows. Call a window \emph{clean} if it lies
+at least $W$ rows from every segment, and write $\eta$ for the fraction of windows that are not clean.
+Then the null rate actually measured on the windows is a mixture
+\begin{equation}\label{eq:mix}
+\pi_{\mathrm{obs}}=(1-\eta)\,\pi_0+\eta\,q,\qquad 0\le q\le 1,
+\end{equation}
+where $\pi_0$ is the rate on clean windows, so that $|\pi_{\mathrm{obs}}-\pi_0|\le\eta$.
+Moreover $\eta\le\min(1,\,2m/n)$, and $\eta=0$ whenever $G\ge W$.
+\end{lemma}
+
+\begin{proof}
+A window is dirty only if it lies within $W$ rows of a segment. Each segment has a left and a right
+neighbourhood, and the windows are disjoint intervals placed one per benign run, so a single segment
+contaminates at most two windows; hence at most $2m$ of the $n$ windows are dirty and
+$\eta\le\min(1,2m/n)$. Conditioning on cleanliness gives \eqref{eq:mix} with $q$ the structure-only
+probability on a dirty window, which lies in $[0,1]$. If $G\ge W$, a window that starts at least $G$
+rows after the end of one segment and ends at least $G$ rows before the start of the next cannot
+overlap any segment's receptive field, so every window is clean and $\eta=0$.
+\end{proof}
+
+At $m/n$ of order $0.1$, the bound permits an absolute bias of about twenty percentage points. Table~\ref{tab:window} gives the receptive fields and guard bands for the audit. Global attention over all timestamps would imply $W=N$, leaving no usable guard band on a finite series.
+
+\input{sections/window_table}
+
+
+\begin{definition}[Null rate]\label{def:null}
+Let $K$ be the number of detector-exclusive windows among the $n=|\mathcal{W}|$ benign comparison
+windows. The null rate is $\pi=\Pr[W_B\ \text{detector-exclusive}]$, estimated by $\hat\pi=K/n$. For power planning we use the one-sided
+Clopper--Pearson upper confidence bound \cite{clopper1934}
+\begin{equation}\label{eq:planning}
+\pi_{\mathrm{plan}}=\mathrm{Beta}^{-1}(1-\alpha;\,K+1,\,n-K),
+\end{equation}
+with $\pi_{\mathrm{plan}}=1$ when $K=n$. Fisher's test uses the two observed counts directly.
+\end{definition}
+
+\subsection{The test and the three-way decision}\label{sec:test}
+
+\begin{definition}[Significance check]\label{def:test}
+Fix a level $\alpha$. The significance check of a benchmark compares the detector-exclusive rate on the
+$m$ labelled segments, $X/m$, with the rate on the $n$ benign windows, $K/n$, by a one-sided Fisher
+exact test \cite{fisher1935} on the $2\times 2$ table $(X,\,m-X;\,K,\,n-K)$, rejecting when its $p$-value is at most
+$\alpha$.
+\end{definition}
+
+Fisher's exact test uses both samples. In the simulations of Appendix~\ref{app:size}, it has roughly seven times the mean power of the split-budget test.
+
+\begin{definition}[Claim verdict]\label{def:verdict}
+Let $\Delta=p-\pi$ be the structural gain and let $\delta_{\min}>0$ be the smallest gain worth
+reporting. With $[L,U]$ a $(1-\alpha)$ confidence interval for $\Delta$ (a file bootstrap when events are clustered; a Newcombe interval \cite{newcombe1998} only when the two samples are independent), the verdict on the gain is
+\begin{itemize}
+\item \textbf{supported} if $L>\delta_{\min}$;
+\item \textbf{excluded} if $U<\delta_{\min}$, i.e.\ a gain of practical size is ruled out;
+\item \textbf{undecided} if $L\le\delta_{\min}\le U$.
+\end{itemize}
+\end{definition}
+
+We simulated independent binomial counts at the 14 admitted public cell shapes
+($m=31$--2071, $n=22$--1662, $\pi=0$--0.263), using each observed benign rate
+and 2,000 replications per shape and gain. With 95\% Newcombe intervals, support
+occurred in 0.14\% of zero-gain trials and 19.28\% at a ten-point gain.
+At exactly five points, 96.23\% were undecided. This is the expected verdict when
+the interval covers the true boundary. The nominal 2.5\% upper-tail comparison
+applies at this boundary, where 1.97\% supported the claim.
+
+\begin{definition}[Detection adequacy]\label{def:adequate}
+A cell has detection adequacy if its planning power at the observed $(m,n)$ reaches $1-\beta$
+for the specified $\pi_{\mathrm{plan}}$ and alternative $p=\pi_{\mathrm{plan}}+\delta_{\min}$.
+A target with $p>1$ is infeasible.
+\end{definition}
+
+Detection adequacy describes repeated-sample power at a specified alternative. Even a high-power design can yield an undecided claim verdict because the observed interval can contain the target gain.
+
+
+\subsection{Power and the detection floor}\label{sec:power}
+
+\begin{proposition}[Size]\label{prop:size}
+Let $X\sim\mathrm{Bin}(m,p)$ and $K\sim\mathrm{Bin}(n,\pi)$ be independent. The one-sided Fisher exact
+test of $H_0:p\le\pi$ has size at most $\alpha$.
+\end{proposition}
+
+\begin{proof}
+Conditional on $X+K=t$, the distribution of $X$ under $p=\pi$ is hypergeometric with parameters
+$(t,m,n)$ and does not depend on the common value of $p$ and $\pi$. The test rejects in the upper tail
+of that hypergeometric distribution at level $\alpha$, so its conditional rejection probability is at
+most $\alpha$ for every $t$, and therefore also unconditionally for every $\pi$. For $p<\pi$ the
+distribution of $X$ given $t$ is stochastically smaller, so the rejection probability is no larger.
+Because the hypergeometric is discrete the test is exact and mildly conservative.
+\end{proof}
+
+\begin{proposition}[Detection floor]\label{prop:floor}
+Assume independent Bernoulli segments and an independent sample of Bernoulli benign windows,
+a known null rate $\pi$ or a specified planning rate from an upper bound on $\pi$, and a fixed
+alternative $p=\pi+\delta_{\min}\le1$ at the chosen planning rate. For the one-sided Fisher test
+at level $\alpha$, let $c_{m,n}(k)$ be the smallest rejecting $x$ given $K=k$, or $m+1$ if none exists.
+The power at the specified rate is
+\begin{equation}\label{eq:needed}
+B(m,n;p)=\sum_{k=0}^{n}\Pr_{\pi}(K=k)\Pr_p(X\ge c_{m,n}(k)).
+\end{equation}
+The first crossing of $1-\beta$ in $m$ gives a planning sample size. Inversion in $p$
+at fixed $(m,n)$ gives the detection floor. Both describe probabilities of rejection under
+this model. Discreteness can make power fluctuate with $m$.
+\end{proposition}
+The formula follows by conditioning on $K$ and using the independent binomial law of $X$.
+Holding $n$ fixed as $m$ grows, Fisher's conditional left tail approaches
+$\Pr[\operatorname{Bin}(n,p)\le K]$. To certify unattainability at finite $m$, we upper-bound power
+by the level-$\alpha$ randomized lower-tail test on $K$ for the simple null $(p,p)$ against
+$(p,\pi_{\mathrm{plan}})$, under which the labelled count has the same law in both cases.
+
+\begin{proposition}[Prevalence and exclusive gain]\label{prop:prevalence}
+Let $s$ be the fraction of segments with cross-channel anomalies. On those segments, suppose $A$
+and $M$ have hit probabilities $r_A$ and $r_M\le r_A$, and every hit by $M$ is also a hit by $A$.
+On all remaining segments the joint hit behaviour is benign. If benign windows have zero
+probability of an $A$-exclusive hit, then $\Delta=s(r_A-r_M)$.
+\end{proposition}
+
+\begin{proof}
+On a cross-channel anomaly, nesting gives $\Pr(A\text{ hits},M\text{ misses})=r_A-r_M$.
+On every other segment this probability is $\pi=0$. Total probability gives
+$p=s(r_A-r_M)$ and hence $\Delta=p-\pi=s(r_A-r_M)$.
+\end{proof}
+
+In general, if $q_{\mathrm{joint}}$ is the probability both detectors hit on a cross-channel anomaly,
+then $\Delta=s(r_A-q_{\mathrm{joint}}-\pi)$. Write $p^*$ for the smallest labelled rate attaining 80\% Fisher power in~\eqref{eq:needed}
+at fixed $(m,n,\pi)$, and $D=\max\{\delta_{\min},p^*-\pi\}$. A gain must reach $D$ to
+meet both the practical target and the detection-power target. Under the proposition
+($\pi=0$), writing $h=r_A-r_M>0$ gives $sh\ge D$, hence $s_{\min}=D/h$ and
+$h_{\min}=D/s$. For the observed prevalence range of roughly 2--9\%, even $D=0.05$
+requires $h=2.50$ at 2\% and $h=0.556$ at 9\%. A larger power floor raises both
+requirements proportionally. A required probability above one, or an unattainable
+$p^*$, rules out the joint target. For a nonzero planning rate, the denominator in
+$s_{\min}$ becomes $r_A-q_{\mathrm{joint}}-\pi$ when positive. For example, Exathlon has $p^*=0.131$ at $\pi_{\rm plan}=0.030$,
+so $D=0.101$ (Table~\ref{tab:floors}). Even a unit exclusive-hit probability
+on structural events then requires $s\ge 0.101/(1-0.030)\simeq 10.4\%$.
+The tabulated
+$p^*$ is a labelled probability at that planning rate. These calculations concern
+power against zero gain; support for a five-point claim requires its interval to clear five points.
+
+\begin{proposition}[Invariance]\label{prop:invariance}
+For order-statistic thresholds, let $g$ be strictly increasing and let $s'_A=g\circ s_A$ be the rescaled scores of detector $A$.
+Then the claim verdict is unchanged. The same holds for any strictly increasing rescaling of the
+marginal detector, applied to that detector alone.
+\end{proposition}
+
+\begin{proof}
+Quantiles are equivariant under strictly increasing maps:
+\begin{align*}
+Q_{1-\rho}\{g(s_A(t))\}&=g\bigl(Q_{1-\rho}\{s_A(t)\}\bigr),\\
+\{t: s'_A(t)>\tau'_A(\rho)\}&=\{t: s_A(t)>\tau_A(\rho)\}.
+\end{align*}
+The alarm set, and therefore every count
+in Definitions~\ref{def:sonly}--\ref{def:verdict}, is unchanged.
+\end{proof}
+
+\subsection{Scope}\label{sec:scope}
+
+The verdict applies to the chosen detector pair, alarm budget and target gain. It assesses the evidence for detector exclusivity and its resolution under the benchmark protocol.

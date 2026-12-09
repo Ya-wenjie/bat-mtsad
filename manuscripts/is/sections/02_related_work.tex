@@ -1,0 +1,15 @@
+\section{Related work}\label{sec:related}
+
+\subsection{Evaluation protocols and their critiques}
+
+Surveys describe the range of TSAD methods \cite{darban2022survey}. Kim et al.\ show that point adjustment can reward random scores and invert rankings \cite{kim2021rigorous}. Wu and Keogh identify trivial anomalies, label noise and small test sets \cite{wu2021benchmarks}. Sehili and Zhang find simple baselines competitive after removing evaluation shortcuts \cite{sehili2024fancy}. Huet et al.\ evaluate locally around anomalies \cite{huet2022local}, Liu et al.\ examine smoothing-induced rank changes \cite{liu2023smoothing}, and Bhattacharya et al.\ account for anomaly frequency \cite{bhattacharya2024unbiased}. Liu and Paparrizos audit candidate datasets and models for general benchmark reliability \cite{liu2024elephant}. Even a well-labelled benchmark with a sound metric can lack power for a specific detector contrast.
+
+\subsection{Structure-aware and marginal detectors}
+
+Marginal scores can use per-channel autoencoding, forecast residuals, patch reconstruction or temporal attention \cite{audibert2020usad,tuli2022tranad,zhong2025patchad,xu2022anomaly}. Structure-aware mechanisms include learned graphs \cite{deng2021gdn,zhao2020mtadgat,ho2023graphsurvey,jin2024gnnsurvey}, dual attention \cite{yang2023dcdetector}, 2D variation \cite{wu2023timesnet}, association discrepancy \cite{xu2022anomaly}, channel attention \cite{wu2024catch,liu2024itransformer} and joint prototypes \cite{liu2025gdformer}. These are operational categories. A model can use both temporal and cross-channel information, so its role in the evaluated pair determines its classification. We compare hand-built and trained structural models with a smoothed per-variable z-score and check a per-channel readout of the same backbone.
+
+\subsection{Benchmark adequacy}
+
+WILDS evaluates models under controlled shifts between training and deployment distributions \cite{koh2021wilds}. Our controlled contrast concerns detector families within a benchmark. TAB standardises comparisons across datasets \cite{qiu2025tab}, mTSBench addresses model selection and scale \cite{zhou2026mtsbench}, and Wei et al.\ compare ten representative detectors under common windowing and scoring protocols \cite{wei2026biases}. Benchmark adequacy asks whether such comparisons can resolve an effect of a specified size.
+
+Pinet et al.\ classify events in eight public benchmarks, find predominantly univariate anomalies, and use synthetic data to compare channel-independent and channel-dependent models \cite{pinet2026mostlyunivariate}. Our analysis studies inferential resolution at a fixed false-alarm budget. It accounts for segment length, benign-window sampling and multiplicity, derives a sample-size requirement (Equation~\ref{eq:needed}) and tests a benchmark built to that requirement. The composition of the data and power for the detector contrast can vary independently. For example, a three-criterion analysis finds 16, 5 and 1 structural segments in SMD, SWaT and CATSv2, respectively, where the single-criterion KS test found none (Section~\ref{sec:prevalence}).

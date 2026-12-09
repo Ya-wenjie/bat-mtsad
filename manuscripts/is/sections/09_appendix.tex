@@ -1,0 +1,8 @@
+\appendix
+\section{Guard-band proof under causal placement}\label{app:guard}
+
+\begin{proof}
+Let $s_A(t)=\phi(x_{t-W+1:t})$ and assume $s_M$ uses the same history, with fixed thresholds. For $W_B=[u+G,u+G+\bar\ell)$ in a benign run $[u,v)$, $G\ge W$ implies $t-W+1\ge u$ for every $t\in W_B$. Also $u+G+\bar\ell\le v-G$ by construction. Every score then uses benign rows. If $G<W$, the earliest scores may include rows of the preceding segment. With one window per run, at most one window per segment is contaminated in this causal placement, giving $c\le\min(1,m/n)$ for the contaminated fraction.
+
+Let $\pi$ and $q$ be the detector-exclusive probabilities on clean and contaminated windows. Conditioning on placement yields $\mathbb{E}[K/n]=(1-c)\pi+cq$. The bias is $c(q-\pi)$, with magnitude at most $c$. If $q\ge\pi$, it increases with contamination. If $q<\pi$, it decreases. The guard band sets $c=0$.
+\end{proof}

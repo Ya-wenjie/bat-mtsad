@@ -1,0 +1,182 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{kim2021rigorous}
+S.~Kim, K.~Choi, H.-S. Choi, B.~Lee, S.~Yoon, Towards a rigorous evaluation of
+  time-series anomaly detection, arXiv preprint arXiv:2109.05257 (2021).
+
+\bibitem{wu2021benchmarks}
+R.~Wu, E.~Keogh, Current time series anomaly detection benchmarks are flawed
+  and are creating the illusion of progress, IEEE Transactions on Knowledge and
+  Data Engineering (2021).
+\newblock \href {https://doi.org/10.1109/TKDE.2021.3112126}
+  {\path{doi:10.1109/TKDE.2021.3112126}}.
+
+\bibitem{sehili2024fancy}
+M.~E.~A. Sehili, Z.~Zhang, Multivariate time series anomaly detection: Fancy
+  algorithms and flawed evaluation methodology, in: Lecture Notes in Computer
+  Science, 2024.
+\newblock \href {https://doi.org/10.1007/978-3-031-68031-1_1}
+  {\path{doi:10.1007/978-3-031-68031-1_1}}.
+
+\bibitem{huet2022local}
+A.~Huet, J.~M. Navarro, D.~Rossi, Local evaluation of time series anomaly
+  detection algorithms, in: Proceedings of the 28th ACM SIGKDD Conference on
+  Knowledge Discovery and Data Mining, 2022.
+\newblock \href {https://doi.org/10.1145/3534678.3539339}
+  {\path{doi:10.1145/3534678.3539339}}.
+
+\bibitem{liu2023smoothing}
+M.~Liu, Y.~Wang, H.~Xu, X.~Zhou, B.~Li, Y.~Wang, Smoothing point
+  adjustment-based evaluation of time series anomaly detection, in: ICASSP 2023
+  - 2023 IEEE International Conference on Acoustics, Speech and Signal
+  Processing, 2023.
+\newblock \href {https://doi.org/10.1109/ICASSP49357.2023.10095163}
+  {\path{doi:10.1109/ICASSP49357.2023.10095163}}.
+
+\bibitem{bhattacharya2024unbiased}
+D.~Bhattacharya, S.~Mukherjee, C.~Kamanchi, V.~Ekambaram, A.~Jati, P.~Dayama,
+  Towards unbiased evaluation of time-series anomaly detector, arXiv preprint
+  arXiv:2409.13053 (2024).
+
+\bibitem{darban2022survey}
+Z.~Z. Darban, G.~I. Webb, S.~Pan, C.~C. Aggarwal, M.~Salehi, Deep learning for
+  time series anomaly detection: A survey, arXiv preprint arXiv:2211.05244
+  (2022).
+
+\bibitem{liu2024elephant}
+Q.~Liu, J.~Paparrizos, The elephant in the room: Towards a reliable time-series
+  anomaly detection benchmark, in: Advances in Neural Information Processing
+  Systems, Vol.~37, 2024.
+
+\bibitem{audibert2020usad}
+J.~Audibert, P.~Michiardi, F.~Guyard, S.~Marti, M.~A. Zuluaga, Usad:
+  Unsupervised anomaly detection on multivariate time series, in: Proceedings
+  of the 26th ACM SIGKDD International Conference on Knowledge Discovery and
+  Data Mining, 2020.
+
+\bibitem{tuli2022tranad}
+S.~Tuli, G.~Casale, N.~R. Jennings, Tranad: Deep transformer networks for
+  anomaly detection in multivariate time series data, Proceedings of the VLDB
+  Endowment 15~(6) (2022).
+
+\bibitem{zhong2025patchad}
+Z.~Zhong, Z.~Yu, Y.~Yang, W.~Wang, K.~Yang, C.~L.~P. Chen, Patchad: A
+  lightweight patch-based mlp-mixer for time series anomaly detection, IEEE
+  Transactions on Big Data (2025).
+\newblock \href {https://doi.org/10.1109/TBDATA.2025.3596745}
+  {\path{doi:10.1109/TBDATA.2025.3596745}}.
+
+\bibitem{xu2022anomaly}
+J.~Xu, H.~Wu, J.~Wang, M.~Long, Anomaly transformer: Time series anomaly
+  detection with association discrepancy, in: International Conference on
+  Learning Representations, 2022.
+
+\bibitem{deng2021gdn}
+A.~Deng, B.~Hooi, Graph neural network-based anomaly detection in multivariate
+  time series, in: Proceedings of the AAAI Conference on Artificial
+  Intelligence, 2021.
+
+\bibitem{zhao2020mtadgat}
+H.~Zhao, Y.~Wang, J.~Duan, C.~Huang, D.~Cao, Y.~Tong, B.~Xu, J.~Bai, J.~Tong,
+  Q.~Zhang, Multivariate time-series anomaly detection via graph attention
+  network, in: IEEE International Conference on Data Mining, 2020.
+
+\bibitem{ho2023graphsurvey}
+T.~K.~K. Ho, A.~Karami, N.~Armanfard, Graph anomaly detection in time series: A
+  survey, arXiv preprint arXiv:2302.00058 (2023).
+
+\bibitem{jin2024gnnsurvey}
+M.~Jin, H.~Y. Koh, Q.~Wen, D.~Zambon, C.~Alippi, G.~I. Webb, I.~King, S.~Pan, A
+  survey on graph neural networks for time series: Forecasting, classification,
+  imputation, and anomaly detection, IEEE Transactions on Pattern Analysis and
+  Machine Intelligence (2024).
+\newblock \href {https://doi.org/10.1109/TPAMI.2024.3443141}
+  {\path{doi:10.1109/TPAMI.2024.3443141}}.
+
+\bibitem{yang2023dcdetector}
+Y.~Yang, C.~Zhang, T.~Zhou, Q.~Wen, L.~Sun, Dcdetector: Dual attention
+  contrastive representation learning for time series anomaly detection, in:
+  Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data
+  Mining, 2023.
+
+\bibitem{wu2023timesnet}
+H.~Wu, T.~Hu, Y.~Liu, H.~Zhou, J.~Wang, M.~Long, Timesnet: Temporal
+  2d-variation modeling for general time series analysis, in: International
+  Conference on Learning Representations, 2023.
+
+\bibitem{wu2024catch}
+X.~Wu, X.~Qiu, Z.~Li, Y.~Wang, J.~Hu, C.~Guo, H.~Xiong, B.~Yang, {CATCH}:
+  Channel-aware multivariate time series anomaly detection via frequency
+  patching, arXiv preprint arXiv:2410.12261 (2024).
+
+\bibitem{liu2024itransformer}
+Y.~Liu, T.~Hu, H.~Zhang, H.~Wu, S.~Wang, L.~Ma, M.~Long, itransformer: Inverted
+  transformers are effective for time series forecasting, in: International
+  Conference on Learning Representations, 2024.
+
+\bibitem{liu2025gdformer}
+Q.~Liu, X.~Luo, C.~Liu, S.~Sun, D.~Yao, L.~Wang, W.~Yu, Y.~Liang, Gdformer:
+  Going beyond subsequence isolation for multivariate time series anomaly
+  detection, arXiv preprint arXiv:2501.18196 (2025).
+
+\bibitem{koh2021wilds}
+P.~W. Koh, S.~Sagawa, H.~Marklund, S.~M. Xie, M.~Zhang, A.~Balsubramani, W.~Hu,
+  et~al., Wilds: A benchmark of in-the-wild distribution shifts, in:
+  International Conference on Machine Learning, 2021.
+
+\bibitem{qiu2025tab}
+X.~Qiu, Z.~Li, W.~Qiu, S.~Hu, L.~Zhou, X.~Wu, Z.~Li, C.~Guo, A.~Zhou, Z.~Sheng,
+  J.~Hu, C.~S. Jensen, B.~Yang, Tab: Unified benchmarking of time series
+  anomaly detection methods, Proceedings of the VLDB Endowment (2025).
+\newblock \href {https://doi.org/10.14778/3746405.3746407}
+  {\path{doi:10.14778/3746405.3746407}}.
+
+\bibitem{zhou2026mtsbench}
+X.~Zhou, C.~Brif, I.~Lourentzou, mtsbench: Benchmarking multivariate time
+  series anomaly detection and model selection at scale, Transactions on
+  Machine Learning ResearchArXiv:2506.21550 (2026).
+
+\bibitem{wei2026biases}
+J.~Wei, Y.~Li, B.~Chen, Y.~Zhao, H.~Li, D.~Yao, B.~Lu, X.~Ye, J.~Feng, S.-K.
+  Im, Y.~Wang, X.~Yang, Benchmarking inductive biases for multivariate
+  time-series anomaly detection with a robust multi-view channel-graph
+  detector, arXiv preprint arXiv:2605.28103 (2026).
+
+\bibitem{pinet2026mostlyunivariate}
+M.~Pinet, J.~Cumin, S.~Berlemont, D.~Vaufreydaz, Anomalies in multivariate time
+  series benchmarks are mostly univariate, arXiv preprint arXiv:2606.02670
+  (2026).
+
+\bibitem{hespeler2025temporal}
+S.~C. Hespeler, P.~Moriano, M.~Li, S.~C. Hollifield, Temporal cross-validation
+  impacts multivariate time series subsequence anomaly detection evaluation,
+  arXiv:2506.12183 (2025).
+\newblock \href {https://doi.org/10.48550/arXiv.2506.12183}
+  {\path{doi:10.48550/arXiv.2506.12183}}.
+
+\bibitem{clopper1934}
+C.~J. Clopper, E.~S. Pearson, The use of confidence or fiducial limits
+  illustrated in the case of the binomial, Biometrika 26~(4) (1934) 404--413.
+\newblock \href {https://doi.org/10.1093/biomet/26.4.404}
+  {\path{doi:10.1093/biomet/26.4.404}}.
+
+\bibitem{fisher1935}
+R.~A. Fisher, The Design of Experiments, Oliver and Boyd, Edinburgh, 1935.
+
+\bibitem{newcombe1998}
+R.~G. Newcombe, Interval estimation for the difference between independent
+  proportions: Comparison of eleven methods, Statistics in Medicine 17~(8)
+  (1998) 873--890.
+
+\bibitem{mcnemar1947}
+Q.~McNemar, Note on the sampling error of the difference between correlated
+  proportions or percentages, Psychometrika 12~(2) (1947) 153--157.
+\newblock \href {https://doi.org/10.1007/BF02295996}
+  {\path{doi:10.1007/BF02295996}}.
+
+\end{thebibliography}

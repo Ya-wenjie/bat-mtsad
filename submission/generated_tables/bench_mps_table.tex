@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{BENCH-MPS v1 and v3. The v3 size was fixed before scoring from the confidence width required at the v1 gain. Intervals resample series within each version. Recall counts structural segments. Window Rank-LR uses window calibration. Other rows use endpoint quantiles. Diagnostic intervals are descriptive. Trained methods used one epoch per v1 series.}
+\label{tab:benchmps}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Detector & Exclusive segments & Exclusive benign & $\hat\Delta$ [95\% CI] & Claim verdict & Recall \\
+\midrule
+v1 VAR-res & 16/960 & 0/840 & +0.017 [+0.009,+0.025] & excluded & 5.8\% \\
+v1 Cond-res & 59/960 & 0/840 & +0.061 [+0.047,+0.077] & undecided & 16.9\% \\
+v1 CATCH & 123/960 & 120/840 & -0.015 [-0.030,+0.001] & excluded & 49.7\% \\
+v1 GDformer & 165/960 & 360/840 & -0.257 [-0.275,-0.238] & diagnostic & 71.1\% \\
+v1 Rank-LR & 221/960 & 361/840 & -0.200 [-0.218,-0.182] & diagnostic & 100.0\% \\
+v1 Window Rank-LR & 133/960 & 240/840 & -0.147 [-0.164,-0.131] & diagnostic & 49.4\% \\
+v3 VAR-res & 9/1920 & 0/1680 & +0.005 [+0.002,+0.009] & excluded & 1.2\% \\
+v3 Cond-res & 428/1920 & 702/1680 & -0.195 [-0.208,-0.182] & diagnostic & 59.4\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,6 @@
+detector,construction,window,guard
+VAR-residual,Rolling innovations,128,128
+Conditional residual,Rolling residuals,128,128
+GDN,Padded stream input,32,128
+CATCH,Overlapping input windows,64,128
+GDformer,Disjoint input windows,100,128

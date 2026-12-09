@@ -1,0 +1,81 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\journal{Information Sciences}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Can a Benchmark Test a Structural Claim? A Statistical Adequacy Framework for Multivariate Time-Series Anomaly Detection}
+
+\ifdefined\blindreview\else
+\author[a]{Author One\corref{cor1}}
+\ead{author.one@example.edu}
+\author[a]{Author Two}
+\author[b]{Author Three}
+\cortext[cor1]{Corresponding author.}
+\affiliation[a]{Affiliation A, Country}
+\affiliation[b]{Affiliation B, Country}
+\fi
+
+\begin{abstract}
+\input{sections/00_abstract}
+\end{abstract}
+
+\begin{keyword}
+Anomaly detection \sep Benchmark evaluation \sep Multivariate time series \sep Statistical testing \sep Reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem_formulation}
+\input{sections/04_procedure}
+\input{sections/05_necessity}
+\input{sections/06_empirical}
+\input{sections/07_bench_mps}
+\input{sections/08_discussion}
+
+\section*{Data and code availability}
+\ifdefined\blindreview
+The anonymised reproduction material accompanies the manuscript.
+\else
+The \href{https://github.com/Ya-wenjie/regimecausal-tsad}{public release} includes the benchmark builder,
+four archived score sets and the reproduction material for this audit.
+\fi
+Public datasets are available from their original providers under their respective licences.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships
+that could have appeared to influence the work reported in this paper.
+
+\input{sections/09_appendix}
+\input{sections/10_appendix_size}
+
+\section{Full audit}\label{app:audit}
+
+Admission requires at least 30 labelled segments, a realised exclusive benign-window rate
+at most 0.30, a disjoint calibration block, verified score alignment and unique files.
+We exclude evaluation-dependent checkpoint selection and flag GDN's severe point-budget
+failure. Table~\ref{tab:audit} lists every audited cell with its unique file count and admission decision.
+\input{sections/audit_table}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

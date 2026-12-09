@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Structural scoring windows and the guard on each side of a benign run. VAR windows count innovations, each of which uses the preceding raw observation.}
+\label{tab:window}
+\begin{tabular}{llrr}
+\toprule
+Detector & Construction & Window (rows) & Guard (rows) \\
+\midrule
+VAR-residual & Rolling innovations & 128 & 128 \\
+Conditional residual & Rolling residuals & 128 & 128 \\
+GDN & Padded stream input & 32 & 128 \\
+CATCH & Overlapping input windows & 64 & 128 \\
+GDformer & Disjoint input windows & 100 & 128 \\
+\bottomrule
+\end{tabular}
+\end{table}
