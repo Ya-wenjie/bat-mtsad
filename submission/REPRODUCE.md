@@ -20,7 +20,8 @@ The first command writes ten TeX fragments to `generated_tables/`. The renderer 
 | 7. Discordances | master/cells.csv | public_tables; A-only and M-only counts, net differences and McNemar test | netgain_table.tex |
 | 8. BENCH-MPS v1 and historical v3 | master/bench_mps.csv | auxiliary_tables; counts, interval, verdict and structural recall | bench_mps_table.tex |
 | B.9. Size and power | results/p10_classical/simulation.csv | auxiliary_tables; maximum null rejection and mean alternative rejection by test | size_table.tex |
-| C.10. Full admission audit | master/cells.csv | public_tables; all 28 detector-by-benchmark rows | audit_table.tex |
+| B.10. Claim-rule verdict frequencies | master/rule_simulation.csv | Pool the archived counts as described below | In the appendix source |
+| C.11. Full admission audit | master/cells.csv | public_tables; all 28 detector-by-benchmark rows | audit_table.tex |
 
 ## Three-way interval rule
 

@@ -1,7 +1,22 @@
-\section{Size and power of the significance check}\label{app:size}
+\section{Operating characteristics of the significance check and claim rule}\label{app:size}
 
 Table~\ref{tab:size} uses 3000 Monte Carlo trials per setting. The grid varies $m$ and $n$ over 30, 100 and 1000 and $\pi$ over $0.05$, $0.15$ and $0.30$. It reports maximum size at $\delta=0$ and mean power at $\delta\in\{0.05,0.10,0.20\}$. The split-budget test uses a Clopper--Pearson bound at $\gamma=\alpha/2$ and a tail budget of $\alpha-\gamma$.
 
 \input{sections/size_table}
 
 At a nominal $5\%$ level, the plug-in test rejects in up to $35\%$ of null trials. The split-budget test yields $0.1\%$ size and mean power of $0.07$. Fisher's test has finite-sample size control under the independence model (Proposition~\ref{prop:size}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Verdicts for a five-point gain using 95\% Newcombe intervals. Each row pools 2,000 independent-binomial trials per admitted cell (28,000 total), with $m=31$--2071 labelled segments, $n=22$--1662 benign windows and observed benign exclusive rates of 0--26.3\%.}
+\label{tab:rule}
+\begin{tabular}{rrrr}
+\toprule
+True gain (points) & Supported (\%) & Excluded (\%) & Undecided (\%) \\
+\midrule
+0 & 0.14 & 25.62 & 74.25 \\
+5 & 1.97 & 1.81 & 96.23 \\
+10 & 19.28 & 0.30 & 80.43 \\
+\bottomrule
+\end{tabular}
+\end{table}

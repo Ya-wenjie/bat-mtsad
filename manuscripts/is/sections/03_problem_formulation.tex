@@ -110,13 +110,7 @@ reporting. With $[L,U]$ a $(1-\alpha)$ confidence interval for $\Delta$ (a file 
 \end{itemize}
 \end{definition}
 
-We simulated independent binomial counts at the 14 admitted public cell shapes
-($m=31$--2071, $n=22$--1662, $\pi=0$--0.263), using each observed benign rate
-and 2,000 replications per shape and gain. With 95\% Newcombe intervals, support
-occurred in 0.14\% of zero-gain trials and 19.28\% at a ten-point gain.
-At exactly five points, 96.23\% were undecided. This is the expected verdict when
-the interval covers the true boundary. The nominal 2.5\% upper-tail comparison
-applies at this boundary, where 1.97\% supported the claim.
+Table~\ref{tab:rule} reports the three verdict frequencies under independent binomial sampling at the observed public cell sizes and benign rates. The nominal upper-tail probability at the claim boundary is 2.5\%.
 
 \begin{definition}[Detection adequacy]\label{def:adequate}
 A cell has detection adequacy if its planning power at the observed $(m,n)$ reaches $1-\beta$
@@ -180,8 +174,7 @@ then $\Delta=s(r_A-q_{\mathrm{joint}}-\pi)$. Write $p^*$ for the smallest labell
 at fixed $(m,n,\pi)$, and $D=\max\{\delta_{\min},p^*-\pi\}$. A gain must reach $D$ to
 meet both the practical target and the detection-power target. Under the proposition
 ($\pi=0$), writing $h=r_A-r_M>0$ gives $sh\ge D$, hence $s_{\min}=D/h$ and
-$h_{\min}=D/s$. For the observed prevalence range of roughly 2--9\%, even $D=0.05$
-requires $h=2.50$ at 2\% and $h=0.556$ at 9\%. A larger power floor raises both
+$h_{\min}=D/s$. A larger power floor raises both
 requirements proportionally. A required probability above one, or an unattainable
 $p^*$, rules out the joint target. For a nonzero planning rate, the denominator in
 $s_{\min}$ becomes $r_A-q_{\mathrm{joint}}-\pi$ when positive. For example, Exathlon has $p^*=0.131$ at $\pi_{\rm plan}=0.030$,
