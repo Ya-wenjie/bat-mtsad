@@ -116,6 +116,7 @@ def build_series(bg, rng, n_segs, p1, n_nuis, nuis_sigma=0.35):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--name", default="BENCH-MPS v1")
     ap.add_argument("--series", type=int, default=120)
     ap.add_argument("--segs", type=int, default=9)
     ap.add_argument("--p1", type=float, default=0.4)
@@ -143,7 +144,7 @@ def main() -> int:
             print(f"built {s+1}/{args.series} series, segments={total_seg}", flush=True)
 
     manifest = {
-        "name": "BENCH-MPS v1",
+        "name": args.name,
         "purpose": ("a benchmark with enough marginal-preserving structural anomalies to test relational / "
                     "structure-aware claims, which the 12 mainstream benchmarks cannot do"),
         "generator": "experiments/bench_mps/build_bench_mps.py",

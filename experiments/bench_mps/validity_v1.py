@@ -1,4 +1,7 @@
-"""Recompute BENCH-MPS v1 counts with disjoint calibration and a series bootstrap."""
+"""Evaluate BENCH-MPS v1 or its fixed-size v3 replication with the same protocol."""
+import argparse
+import json
+import math
 import sys
 import subprocess
 from pathlib import Path
@@ -10,7 +13,7 @@ from scipy.stats import rankdata
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments"))
-from benchmark_adequacy_test import CAL_ROWS, WINDOW, STRIDE, runs_of, smooth_marginal, var_residual_score
+from benchmark_adequacy_test import CAL_ROWS, WINDOW, STRIDE, conditional_residual, runs_of, smooth_marginal, var_residual_score
 from bat_power import pi_plan, planning_result
 
 DATA = ROOT / "data/bench_mps_v1"
@@ -45,11 +48,26 @@ def rank_lr_score(x, reference_rows, shrinkage=0.):
     return score
 
 
-def main():
+def write_v3_design(dataset):
+    manifest = json.loads((dataset / "manifest.json").read_text())
+    v1 = pd.read_csv(OUT).set_index("family").loc["Cond-res"]
+    p = round(v1.delta, 3)
+    required = math.floor(1.96**2 * p * (1-p) / (p-.05)**2) + 1
+    design = dict(series=manifest["n_series"], seed=manifest["seed"], structural=manifest["totals"]["structural"],
+                  marginal=manifest["totals"]["marginal"], planning_minimum=int(v1.m_star),
+                  assumed_gain=p, target=.05, resolution_minimum=required)
+    pd.DataFrame([design]).to_csv(OUT.with_name("bench_mps_v3_design.csv"), index=False)
+
+
+def main(version="v1"):
+    v3 = version == "v3"
+    dataset = ROOT / "data" / f"bench_mps_{version}"
+    families = {"s4": "v3 VAR-res", "cond": "v3 Cond-res"} if v3 else FAMILIES
     counts = []
-    sources = sorted((DATA / "series").glob("*.npz"))
-    if len(sources) != 120:
-        raise ValueError(f"Expected 120 saved v1 series, found {len(sources)}")
+    sources = sorted((dataset / "series").glob("*.npz"))
+    expected = 240 if v3 else 120
+    if len(sources) != expected:
+        raise ValueError(f"Expected {expected} saved {version} series, found {len(sources)}")
     for source in sources:
         with np.load(source) as data:
             x, y, segments, train_end = data["X"], data["label"], data["segments"], int(data["fit_end"])
@@ -62,12 +80,17 @@ def main():
         marginal = margin > np.nanquantile(margin[calibration], .99)
         benign = [(eval_start+a+WINDOW, eval_start+a+WINDOW+100)
                   for a, b in runs_of(y[eval_start:] == 0, 1) if b-a >= 2*WINDOW+100]
-        for folder, family in FAMILIES.items():
-            score = (var_residual_score(x.astype(float), train_end) if folder == "s4" else
+        for folder, family in families.items():
+            if v3 and folder == "cond":
+                # Match the numeric precision of the saved v1 conditional scores.
+                raw = conditional_residual(x.astype(float), train_end)
+                score = raw.astype(np.float16).astype(float)
+            else:
+                score = (var_residual_score(x.astype(float), train_end) if folder == "s4" else
                      rank_lr_score(x, calibration) if folder == "rank" else
                      np.load(DATA / "scores" / folder / f"{source.stem}.npy").astype(float))
             assert score.shape == y.shape
-            if folder == "cond":
+            if folder == "cond" and not v3:
                 # The float16 export replaced missing stride endpoints with zero.
                 # The marginal and conditional scorers use the same endpoint grid.
                 missing = ~np.isfinite(margin)
@@ -92,7 +115,8 @@ def main():
             counts.append((family, source.stem, len(segment_hit), len(benign_hit), sum(segment_hit),
                            sum(benign_hit), len(structural_hit), sum(structural_hit), exclusive_structural))
     files = pd.DataFrame(counts, columns=["family","series","m","n","X","K","structural","hits","exclusive_structural"])
-    files.to_csv(OUT.with_name("bench_mps_per_series.csv"), index=False)
+    per_series = "bench_mps_v3_per_series.csv" if v3 else "bench_mps_per_series.csv"
+    files.to_csv(OUT.with_name(per_series), index=False)
     rows = []
     rng = np.random.default_rng(20261208)
     for family, group in files.groupby("family", sort=False):
@@ -106,7 +130,7 @@ def main():
                          lo=lo,hi=hi,verdict=verdict,structural=structural,hits=hits,
                          exclusive_structural=group.exclusive_structural.sum(),benign_rate=k/n))
     summary = pd.DataFrame(rows)
-    conditional = summary.family == "Cond-res"
+    conditional = summary.family == families["cond"]
     row = summary[conditional].iloc[0]
     rate = pi_plan(row.K, row.n)
     summary.loc[conditional, "pi_plan"] = rate
@@ -117,11 +141,24 @@ def main():
         summary["openonlinetsad_commit"] = revision.stdout.strip() or "not a Git repository"
     else:
         summary["openonlinetsad_commit"] = "library absent"
-    summary.to_csv(OUT,index=False)
+    # Keep both versions when replaying either verifier. Preserve historical
+    # decimal representations in the other version's rows.
+    previous = OUT.read_text().splitlines(keepends=True) if OUT.exists() else []
+    fresh = summary.to_csv(index=False, lineterminator="\n").splitlines(keepends=True)
+    v1_rows = [line for line in previous[1:] if not line.startswith("v3 ")] if v3 else fresh[1:]
+    v3_rows = fresh[1:] if v3 else [line for line in previous[1:] if line.startswith("v3 ")]
+    OUT.write_text("".join(fresh[:1] + v1_rows + v3_rows), encoding="utf-8")
+    if v3:
+        write_v3_design(dataset)
+    print(summary.to_string(index=False))
 
 
 if __name__ == "__main__":
     from window_control import main as window_control
 
-    main()
-    window_control()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", choices=("v1", "v3"), default="v1")
+    version = parser.parse_args().version
+    main(version)
+    if version == "v1":
+        window_control()

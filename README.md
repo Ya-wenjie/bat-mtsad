@@ -94,6 +94,17 @@ see would repeat the failure the paper documents.
   The calibration audit and held-out counts are in the two
   `results/master/bench_mps_window_*.csv` files.
 
+## Fixed-size BENCH-MPS v3 replication
+
+The v1 planning minimum was 65 labelled segments. To place a gain near 6.1 points above five points at a negligible benign rate, the confidence-width calculation suggested about 1,800 segments. We fixed v3 at 240 intervention draws on one fresh VAR trajectory before scoring. Reproduce the two hand-built controls from the release root:
+
+```sh
+python experiments/bench_mps/build_bench_mps.py --series 240 --seed 20261209 --name "BENCH-MPS v3" --out data/bench_mps_v3
+python experiments/bench_mps/validity_v1.py --version v3
+```
+
+The conditional residual detected 428/720 structural segments and alarmed exclusively on 428/1,920 labelled segments and 702/1,680 benign windows. Its gain was -19.49 points (descriptive 95% series-bootstrap interval -20.75 to -18.20). Its 41.79% benign-exclusive rate makes it diagnostic. VAR-res excluded five points, with a gain of +0.47 points (95% interval +0.16 to +0.89). The per-series counts and sizing calculation are in `results/master/bench_mps_v3_*.csv`. Each interval conditions on the shared trajectory.
+
 ## Licence and citation
 
 MIT for the code; the benchmark data are released under CC BY 4.0. See `LICENSE` and `CITATION.cff`.
