@@ -25,7 +25,7 @@ separation were verified. The saved GDN implementation also includes the current
 \input{sections/adequacy_table}
 
 \paragraph{Sensitivity to file count}
-Of the eight comparisons with at least ten contributing files, VAR-residual on GHL and SMD and conditional residual on SMAP exclude five points. VAR-residual on Exathlon, MITDB, SMAP and SVDB and conditional residual on SMD remain undecided. Table~\ref{tab:main} reports all 14 comparisons.
+Of the eight comparisons with at least ten contributing files, VAR-residual on GHL and SMD and conditional residual on SMAP exclude five points. VAR-residual on Exathlon, MITDB, SMAP and SVDB and conditional residual on SMD remain undecided. Table~\ref{tab:main} reports the 14 original comparisons.
 
 \subsection{Structural prevalence and detection floors}\label{sec:prevalence}
 
@@ -34,14 +34,14 @@ A non-significant KS test leaves marginal equality unresolved and cannot disting
 Among 251 segments across five benchmarks, 62 are marginal, 19 temporal, 22 structural (8.8\%),
 five mixed and 143 uncertain. More than half remain unclassified, leaving the true structural proportion partially identified. The roughly 2--9\% span describes variation across classification rules; it does not estimate the true proportion or bound it. The pooled single-criterion estimates span 2.0--3.2\%. SMD, SWaT and
 CATSv2 have 16, 5 and 1 structural segments under the three-criterion rule and zero under the single
-criterion. Section~\ref{sec:power} gives the hit-rate contrast needed to translate prevalence into gain. We give the absolute floors for VAR-residual and the corresponding gain curves for all admitted cells (Table~\ref{tab:floors}, Figure~\ref{fig:floors}).
+criterion. Section~\ref{sec:power} gives the hit-rate contrast needed to translate prevalence into gain. We give the absolute floors for VAR-residual and the corresponding gain curves for the original cohort (Table~\ref{tab:floors}, Figure~\ref{fig:floors}).
 
 \input{sections/floors_table}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_detectable_gain.pdf}
-\caption{Minimum detectable exclusive gain $100(p^*-\pi_{\rm plan})$ against zero, in percentage points. Each curve holds its cell's benign-window count and planning rate fixed while varying the labelled count on a log scale. Dots mark observed counts. Power is 80\% for the one-sided Fisher test at 5\% under independent binomial sampling. Lines connect computed designs. Source: master cell counts.}
+\includegraphics[width=\linewidth]{figures/audit_detectable_gain.pdf}
+\caption{Minimum detectable exclusive gain $100(p^*-\pi_{\rm plan})$ against zero, in percentage points. Each curve holds its cell's benign-window count and planning rate fixed while varying the labelled count on a log scale. Dots mark observed counts; the dash-dot line marks five points. Power is 80\% for the one-sided Fisher test at 5\% under independent binomial sampling. Lines connect computed designs. Source: master cell counts.}
 \label{fig:floors}
 \end{figure}
 
@@ -49,8 +49,8 @@ criterion. Section~\ref{sec:power} gives the hit-rate contrast needed to transla
 \centering
 \includegraphics[width=.83\linewidth]{figures/fig_joint_power.pdf}
 \caption{Joint Fisher power at fixed $\pi=0.10$ and the stated target gain. Contours mark
-50\%, 80\%, and 90\%. Marker area increases for coincident admitted cells. Shading marks
-where the randomized power bound rules out 80\%. Sources: the joint-power surface and the 14 admitted $(m,n)$ pairs in the master audit.}
+50\%, 80\%, and 90\%. Marker area increases for coincident original cells. Shading marks
+where the randomized power bound rules out 80\%. Sources: the joint-power surface and the 14 originally admitted $(m,n)$ pairs in the master audit.}
 \label{fig:jointpower}
 \end{figure}
 
@@ -87,7 +87,7 @@ uses the segment discordances \cite{mcnemar1947}.
 \begin{table}[htbp]
 \centering
 \small
-\caption{Segment discordances and net differences for admitted cells. Source: master audit.}
+\caption{Frozen cohort: gain differences are fractions. Benign point rates use each stream's own finite evaluation endpoints; window rates include joint hits for $A$ and $M$, but not for $K$. Rates in percent; -- means not archived. Strict status tests both native point rates against 30\%.}
 \label{tab:netgain}
 \resizebox{\linewidth}{!}{\input{sections/netgain_table}}
 \end{table}
@@ -97,7 +97,9 @@ uses the segment discordances \cite{mcnemar1947}.
 
 \subsection{Sensitivity analyses on the archived protocol}
 
-At frozen thresholds we restricted both detectors to shared finite rows in each comparison window. This post-hoc sensitivity check leaves the four conditional-residual cells unchanged (both streams score at $127+8k$). VAR-residual uses $128+8k$, leaving no exact common endpoints in its eight cells. CATCH supplies row-level scores. On the common grid its exclusive gain was $3/57-8/59=-0.083$ (a loss of 8.3 percentage points) on CATSv2 and $0/30-0/21=0$ on SWaT; two labelled and one benign SWaT windows lacked a shared endpoint. Among all common benign evaluation rows, the realised CATCH/reference alarm rates were 0.73/70.40\% and 11.19/99.43\%, respectively. The release gives labelled and benign endpoint counts for each cell.
+\paragraph{Strict budget sensitivity (post hoc)} The frozen rule limited $K/n$ to 30\% and checked a severe point-budget failure only for GDN. Here we apply that same point ceiling to \emph{each} stream on its own finite benign evaluation rows, with no refitting or threshold changes. A missing rate cannot certify a pass. Twelve of 14 fail on $M$ alone; the remaining two (VAR-residual, MITDB and SVDB) lack a whole-evaluation $A$ rate. Thus zero qualify. All 14 exceed the literal 1\% target on $M$. Window alarm rates use a different denominator and are not subject to a nominal 1\% point budget.
+
+At frozen thresholds we restricted both detectors to shared finite rows in each comparison window. This post-hoc sensitivity check leaves the four conditional-residual cells unchanged (both streams score at $127+8k$). VAR-residual uses $128+8k$, leaving no exact common endpoints in its eight cells. CATCH supplies row-level scores. On the common grid its exclusive gain was $3/57-8/59=-0.083$ (a loss of 8.3 percentage points) on CATSv2 and $0/30-0/21=0$ on SWaT; two labelled and one benign SWaT windows lacked a shared endpoint. Pooling zero-labelled rows from evaluation start to file end, the denominator is the marginal $127+8k$ grid restricted to finite CATCH scores, not the CATCH row count or the sampled windows. CATCH/reference counts were 960/92,917 out of 131,990 on five CATSv2 files (0.73/70.40\%), and 3,940/35,008 out of 35,209 on two SWaT files (11.19/99.43\%). Only 35,209 of SWaT's 41,750 marginal benign endpoints had finite CATCH scores.
 
 Archived comparisons illustrate how point AUC, event F1 and raw exclusive counts can
 rank detectors differently. In a separate smoothing control, applying the same aggregation

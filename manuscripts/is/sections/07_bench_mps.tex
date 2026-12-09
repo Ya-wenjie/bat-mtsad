@@ -59,11 +59,11 @@ Figure~\ref{fig:forest} shows which intervals clear the five-point target.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_oracle_case.pdf}
-\caption{Independent v2 trajectory 0. Columns show the first structural oracle-only hit, first structural miss and first oracle-only benign alarm on this path. Grey spans mark evaluated windows. Top traces show channels 5 (solid) and 8 (dashed); the second row gives their generating innovation covariance. Dashed horizontal lines are the frozen cutoffs. Source: independent-trajectory manifest and hash-verified score replay.}
+\includegraphics[width=\linewidth]{figures/audit_oracle_case.pdf}
+\caption{Independent v2 trajectory 0. Columns show the first structural oracle-only hit, first structural miss and first oracle-only benign alarm on this path. Each column zooms to 49 rows around the within-window oracle maximum; grey marks the window. Top traces show channels 5 (solid) and 8 (dashed); the second row gives their generating innovation covariance. Dashed horizontal lines are the frozen cutoffs. Oracle scores exist daily after warm-up; marginal dots exist only at $127+8k$. Connecting dots does not add scoring opportunities.}
 \label{fig:oraclecase}
 \end{figure}
 
-On common scored endpoints, a post-hoc v2 check at the frozen cutoffs gave $269/960-108/840=0.152$ (15.2 points) for oracle versus marginal (trajectory interval [11.8,18.6]). Within the sampled benign windows, 593 oracle and 378 marginal alarms occurred on 10,080 common endpoints. Figure~\ref{fig:oraclecase} shows how alarms arise on one path.
+On common scored endpoints, a post-hoc v2 check at the frozen cutoffs gave $269/960-108/840=0.152$ (15.2 points) for oracle versus marginal (trajectory interval [11.8,18.6]). Within the sampled benign windows, 593 oracle and 378 marginal alarms occurred on 10,080 common endpoints. Over the entire benign evaluation region the common-grid counts were 4,787/40,440 and 7,569/40,440 (11.84\% and 18.72\%). At native support the oracle adds coverage but is not a superior replacement (Table~\ref{tab:indoracle}).
 
 For a deployable detector pair, prevalence sets a target for the difference in hit rates. Under the nested-hit and zero benign-exclusivity assumptions of Proposition~\ref{prop:prevalence}, $\Delta=s(r_A-r_M)$, so reaching $\delta_{\min}$ requires $r_A-r_M\ge\delta_{\min}/s$ on structural segments. At the high end of the range across public classification rules ($s\simeq9\%$), the required hit-rate difference is about 56 percentage points. At $s\simeq2\%$, it is 250 points, beyond the maximum possible difference of 100. For the deployable conditional residual on 240 independent v3 trajectories, the gain over BAT was 1.1 points ($[-0.2,2.3]$), also excluding the target.

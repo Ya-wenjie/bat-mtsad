@@ -16,7 +16,7 @@
 
 \journal{Information Sciences}
 
-\addtolength{\textheight}{0.35in}
+\addtolength{\textheight}{0.65in}
 \emergencystretch=1em
 \begin{document}
 
@@ -55,12 +55,12 @@ Anomaly detection \sep Benchmark evaluation \sep Multivariate time series \sep S
 
 \section*{Data and code availability}
 \ifdefined\blindreview
-The anonymised supplement includes \texttt{REPRODUCE.md}. From that directory run \texttt{python} \nolinkurl{experiments/render_tables.py}.
+In the anonymous supplement, start at \texttt{REPRODUCE.md}. Run \texttt{python final\_audit/verify.py} for the budget and oracle checks, then \texttt{python experiments/render\_tables.py} for all tables.
 \else
 The \href{https://github.com/Ya-wenjie/regimecausal-tsad}{public release} includes the benchmark builder,
 four archived score sets and the reproduction material for this audit.
 \fi
-Submission version 1.1 (9 December 2026). Public datasets are available from their original providers under their respective licences.
+Frozen submission version 1.2 (9 December 2026). Public datasets are available from their original providers under their respective licences.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships
@@ -71,7 +71,7 @@ that could have appeared to influence the work reported in this paper.
 
 \section{Full audit}\label{app:audit}
 
-Admission requires at least 30 labelled segments, a realised exclusive benign-window rate
+Original admission requires at least 30 labelled segments, a realised exclusive benign-window rate
 at most 0.30, a disjoint calibration block, verified score alignment and unique files.
 We exclude evaluation-dependent checkpoint selection and flag GDN's severe point-budget
 failure. Table~\ref{tab:audit} lists every audited cell with its unique file count and admission decision.

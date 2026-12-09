@@ -8,9 +8,11 @@ beat a marginal baseline, **could the benchmark on which the claim was made have
 difference at all?** This repository contains the analysis code, the benchmark built to answer that
 question, and every table in the paper.
 
-## Final manuscript and verification
+## Frozen release BAT 1.2 (9 December 2026)
 
-The [reproduction guide](submission/REPRODUCE.md) maps all thirteen manuscript tables to their data and renderer. Six of the 14 admitted verdicts are provisional because fewer than ten independent files contribute. Nominal 95% file-bootstrap coverage is reported in the [simulation grid](results/master/cluster_coverage.csv). The package includes the rule simulation, trajectory-level oracle audit, benchmark builder and four score archives. The [manuscript](manuscripts/is/main.pdf) and [blind copy](submission/main_blind.pdf) build from the same TeX source. Run the guide from the submission directory to reproduce the final numbers.
+The original protocol admitted 14/28 public cells. The post-hoc two-sided point-budget screen verifies **0/28**: 12 reference rates exceed 30%, and two remaining joint rates are unavailable. An exclusive window ceiling does not verify budget transfer. See [final audit](work/codex_report_final_audit.md) for all rates. Oracle/marginal: adding the oracle gains 13.3 points; replacing the reference gives a benign-adjusted net of -16.6 points. **Submit only `submission/main_blind.pdf`; the named manuscript awaits author details.**
+
+The [reproduction guide](submission/REPRODUCE.md) maps all thirteen manuscript tables to their data and renderer. Six of the 14 original verdicts are provisional because fewer than ten independent files contribute. Nominal 95% file-bootstrap coverage is reported in the [simulation grid](results/master/cluster_coverage.csv). The package includes the rule simulation, trajectory-level oracle audit, benchmark builder and four score archives. The [manuscript](manuscripts/is/main.pdf) and [blind copy](submission/main_blind.pdf) build from the same TeX source. Run the guide from the submission directory to reproduce the final numbers.
 
 ## What is here
 
@@ -73,7 +75,7 @@ preserves every variable's *stationary law* exactly. The original VAR-residual s
 
 ## Results at a glance
 
-* 28 benchmark $\times$ detector cells, 14 admitted to the formal test after the admission rules
+* 28 benchmark $\times$ detector cells, 14 originally admitted to the formal test after the admission rules
   (at least 30 segments, a realised exclusive benign-window rate at most 0.30, a disjoint calibration split and verified
   score alignment).
 * No admitted public-benchmark cell supports a structural gain of five percentage points; 7 exclude it and 7 are

@@ -25,7 +25,7 @@ def check(x, digest):
         raise ValueError("Frozen trajectory fingerprint mismatch")
 
 
-def replay(row):
+def replay(row, *, budget=False):
     pars, train, noise, inj = [np.random.default_rng(int(seed)) for seed in
         (row.parameter_seed, row.train_seed, row.seed, row.intervention_seed)]
     a = var_matrix(pars)
@@ -53,6 +53,32 @@ def replay(row):
     mask = np.isfinite(scores).all(axis=0)
     seg = [(max(START,l),l+100) for l in starts]
     ben = [(l+228,l+328) for l in starts[:-1]]
+    if budget:
+        inn = np.abs(x[1:,0]-a[0,0]*x[:-1,0])/np.sqrt(s0[0,0])
+        cs = np.r_[0,inn.cumsum()]
+        streams = [*scores,np.r_[np.full(128,np.nan),(cs[128:]-cs[:-128])/128]]
+        normal = np.arange(len(x)) >= START
+        for start in starts:
+            normal[start:start+100] = False
+        records = []
+        for index,(left,right) in enumerate([(0,1),(2,1),(0,2)]):
+            cuts = [getattr(row,f'pair{index}_{side}_cut') for side in ('A','M')]
+            values = np.stack([streams[left],streams[right]])
+            shared = normal & np.isfinite(values).all(axis=0)
+            hits = values > np.array(cuts)[:,None]
+            rec = dict(series=row.series,pair=index,rows=shared.sum(),A=hits[0,shared].sum(),M=hits[1,shared].sum())
+            inside = np.zeros_like(shared)
+            for lo,hi in ben:
+                inside[lo:hi] = True
+            sampled = shared & inside
+            rec.update(sampled_rows=sampled.sum(),sampled_A=hits[0,sampled].sum(),sampled_M=hits[1,sampled].sum())
+            for kind,spans in [('labelled',seg),('benign',ben)]:
+                win = np.stack([hits[:,lo:hi].any(axis=1) for lo,hi in spans])
+                for key,vec in [('A',win[:,0]),('M',win[:,1]),('exclusive',win[:,0]&~win[:,1])]:
+                    assert vec.sum()==getattr(row,f'pair{index}_{kind}_{key}')
+                    rec[kind+'_'+key] = vec.sum()
+            records.append(rec)
+        return records
     records = {}
     for kind, spans in [("labelled",seg),("benign",ben)]:
         native = np.array([flags[:,l:r].any(axis=1) for l,r in spans])

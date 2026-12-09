@@ -1,0 +1,15 @@
+family,dataset,A,An,M,Mn,Aw,Mw,K,n,common_A,common_M,common_n,strict
+CATCH,CATSv2,7730.0,1055930.0,92917,131990,49,38,14,59,960.0,92917.0,131990.0,fail
+CATCH,SWaT,30574.0,281668.0,41549,41750,18,20,1,22,3940.0,35008.0,35209.0,fail
+Cond-res,CATSv2,,,98446,150110,39,40,4,67,,,,fail
+Cond-res,SMAP,,,4805,15663,20,22,7,58,,,,fail
+Cond-res,SMD,,,28763,54691,93,90,9,167,,,,fail
+Cond-res,SWaT,,,41465,41750,21,21,1,22,,,,fail
+VAR-res,CATSv2,,,98446,150110,25,40,6,67,,,,fail
+VAR-res,Exathlon,,,79697,139955,68,71,0,99,,,,fail
+VAR-res,GHL,,,433939,457510,24,36,3,53,,,,fail
+VAR-res,MITDB,,,67333,462784,86,63,47,179,,,,unverified
+VAR-res,SMAP,,,4805,15663,17,22,6,58,,,,fail
+VAR-res,SMD,,,28763,54691,48,90,10,167,,,,fail
+VAR-res,SVDB,,,59952,703602,283,333,225,1662,,,,unverified
+VAR-res,SWaT,,,41465,41750,19,21,0,22,,,,fail

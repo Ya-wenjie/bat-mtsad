@@ -1,16 +1,8 @@
-\begin{table}[htbp]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\caption{Independent v2 confirmation (120 trajectories). Counts are $A$ only/$M$ only/both for 960 labelled segments and 840 benign windows. Evaluation rates count all benign windows hit by each detector. At the strict 99th-percentile calibration cutoff, distinct scores imply 8/772 endpoints (1.04\%) per path for oracle and fixed channel and 1/97 (1.03\%) for the marginal reference. Calibration exceedances and evaluation point rates were not logged. Gain and trajectory intervals are in percentage points.}
-\label{tab:indoracle}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lccccc}
-\toprule
-$A$ / $M$ & Labelled & Benign & Eval.\ $A/M$ (\%) & Gain [95\% CI] & Verdict \\
-\midrule
-Oracle / marginal & 281/389/171 & 134/89/25 & 18.9/13.6 & 13.3 [9.7,16.8] & Supported \\
-Oracle / fixed & 352/139/100 & 130/116/29 & 18.9/17.3 & 21.2 [17.2,25.0] & Supported \\
-Fixed / marginal & 74/395/165 & 120/89/25 & 17.3/13.6 & -6.6 [-9.5,-3.6] & Excluded \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\begin{table}[htbp]\centering\small
+\caption{Independent v2 confirmation: native $A$ only/$M$ only/both hits (960 labelled, 840 benign); inclusive benign window rates; exclusive gain with trajectory interval and overall benign-adjusted net gain (points). Verdicts test exclusive gain only.}
+\label{tab:indoracle}\resizebox{\linewidth}{!}{\begin{tabular}{lcccrrl}\toprule
+$A$ / $M$ & Labelled & Benign & Window $A/M$ (\%) & Exclusive [95\% CI] & Net & Verdict \\ \midrule
+Oracle / marginal & 281/389/171 & 134/89/25 & 18.9/13.6 & +13.3 [9.7,16.8] & -16.6 & Supported \\
+Oracle / fixed & 352/139/100 & 130/116/29 & 18.9/17.3 & +21.2 [17.2,25.0] & +20.5 & Supported \\
+Fixed / marginal & 74/395/165 & 120/89/25 & 17.3/13.6 & -6.6 [-9.5,-3.6] & -37.1 & Excluded \\
+\bottomrule\end{tabular}}\end{table}

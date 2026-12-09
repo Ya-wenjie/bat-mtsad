@@ -1,6 +1,6 @@
 \section{Discussion and limitations}\label{sec:discussion}
 
-Only VAR-residual, conditional residual and CATCH contribute admitted public cells. GDN and GDformer are diagnostic. Of the 14 admitted cells, 7 leave the five-point gain undecided and 7 exclude it. Six verdicts are provisional because fewer than ten files contribute. At a true five-point gain, independent-binomial intervals cover the threshold in 96.2\% of trials. These benchmarks leave open whether structural learning delivers a five-point gain in the undecided comparisons. Planning power uses independent Bernoulli sampling, an
+The original 14 comparisons split seven excluded and seven undecided, with none supported. No public cell verifies both realised budgets even at the 30\% severe-failure ceiling. Twelve fail on the reference alone; VAR-residual on MITDB and SVDB remain unverified, not negative results. The audit therefore cannot settle replacement performance or the value of structural learning at equal realised budgets. Planning power uses independent Bernoulli sampling, an
 approximation when segments cluster within files. The resampling intervals depend on the
 number of independent files, which is small in several public comparisons.
 
@@ -11,4 +11,11 @@ yet its exclusive structural recall leaves the interval spanning the target. Ran
 structural segment, but its exclusive alarm rate is higher on matched benign windows than on labelled
 segments. Calibrating the regularised score on window maxima also left its held-out exclusive benign rate above its labelled rate.
 
-The original v3 design met its planned segment count, yet repeating interventions on one background invalidated the conditional-residual comparison. Removing every injection left all 702 exclusive benign hits at three positions on that trajectory (236, 233 and 233 hits). Holding the evaluation windows and scores fixed and changing only the calibration source removed all 702. On independent benign calibration trajectories, 10.37\% of endpoints exceeded the historical conditional-residual cutoff against a nominal 1\% budget. Repeated draws thus counted the same ordinary stretches many times, and the cutoff estimated on one trajectory failed to transfer at its nominal rate. The independent confirmation establishes the oracle result for the specified covariance intervention. Generalisation across dimensionality, persistence and industrial dynamics remains open.
+The historical v3 failure has two distinct causes: repeated draws counted the same ordinary stretches, and a cutoff estimated on one trajectory failed to transfer. Holding observations and detector parameters fixed distinguishes them:
+\begin{center}\small\begin{tabular}{@{}p{.31\linewidth}p{.64\linewidth}@{}}\toprule
+Check & Frozen diagnostic \\ \midrule
+Remove injections & 702 hits: 236, 233 and 233 at positions 2, 4 and 6 \\
+Transfer old cutoff & 10.37\% of independent normal endpoints alarm (target 1\%) \\
+Change calibration only & Same windows and scores: $702/1680\to0/1680$ \\ \bottomrule
+\end{tabular}\end{center}
+The independent confirmation establishes the oracle result for the specified intervention, not across dimensionalities, persistence levels or industrial dynamics.

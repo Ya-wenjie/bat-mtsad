@@ -36,6 +36,8 @@ $\hat{\mathcal{A}}_M(\rho)\cap S_j=\emptyset$. We write $\mathcal{S}^{\ast}$ for
 segments and $p=\Pr[S_j\in\mathcal{S}^{\ast}]$ for their detector-exclusive probability, and $X=|\mathcal S^\ast|$.
 \end{definition}
 
+Because $P(A\cup M)-P(M)=P(A\setminus M)$ for window hits, exclusive gain is the additional probability of detecting a labelled segment when $A$ is added to $M$, minus the additional probability of alarming on a benign window. It is neither the benefit of replacing $M$ nor an unconditional causal contribution of cross-variable modelling.
+
 A marginal-preserving anomaly leaves each variable's marginal distribution unchanged. A cross-channel-only anomaly also preserves each variable's temporal law while changing the joint law. A detector-exclusive event is defined by the detector pair. A variance or autocorrelation change can evade a smoothed z-score while triggering a joint model even when it is visible to a one-channel temporal model. We use \emph{structure-only} for detector exclusivity and examine the same-backbone readout comparison in Section~\ref{sec:samebackbone}.
 
 \subsection{The null model}\label{sec:null}
@@ -159,7 +161,7 @@ $(p,\pi_{\mathrm{plan}})$, under which the labelled count has the same law in bo
 \begin{proposition}[Prevalence and exclusive gain]\label{prop:prevalence}
 Let $s$ be the fraction of segments with cross-channel anomalies. On those segments, suppose $A$
 and $M$ have hit probabilities $r_A$ and $r_M\le r_A$, and every hit by $M$ is also a hit by $A$.
-On all remaining segments the joint hit behaviour is benign. If benign windows have zero
+For the general form, assume the $A$-exclusive probability on non-structural anomalies equals its benign-window value $\pi$. If benign windows have zero
 probability of an $A$-exclusive hit, then $\Delta=s(r_A-r_M)$.
 \end{proposition}
 
@@ -169,7 +171,7 @@ On every other segment this probability is $\pi=0$. Total probability gives
 $p=s(r_A-r_M)$ and hence $\Delta=p-\pi=s(r_A-r_M)$.
 \end{proof}
 
-In general, if $q_{\mathrm{joint}}$ is the probability both detectors hit on a cross-channel anomaly,
+Under this equal-exclusivity condition, without nesting or zero benign exclusivity, if $q_{\mathrm{joint}}$ is the probability both detectors hit on a cross-channel anomaly,
 then $\Delta=s(r_A-q_{\mathrm{joint}}-\pi)$. Write $p^*$ for the smallest labelled rate attaining 80\% Fisher power in~\eqref{eq:needed}
 at fixed $(m,n,\pi)$, and $D=\max\{\delta_{\min},p^*-\pi\}$. A gain must reach $D$ to
 meet both the practical target and the detection-power target. Under the proposition
