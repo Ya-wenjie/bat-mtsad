@@ -65,17 +65,14 @@ The data card (`bench_mps/datacard.md`) documents the construction, the seeds an
 
 **v2 prototype.** `prototypes/` contains a second construction that intervenes on the innovation
 covariance ($\Sigma_0\neq\Sigma_1$ with identical diagonals) and a diagonal transition matrix, which
-preserves every variable's *stationary law* exactly. It is documented rather than released: the
-VAR-residual statistic does not separate the injected segments at any effect size we tried (recall
-0.15--0.33 against a benign rate of 0.12--0.22). Releasing a benchmark that its own statistic cannot
-see would repeat the failure the paper documents.
+preserves every variable's *stationary law* exactly. The original VAR-residual statistic showed limited separation on this prototype. The independent-trajectory confirmation below evaluates a known-parameter oracle on the v2 construction. The released benchmark remains v1.
 
 ## Results at a glance
 
 * 28 benchmark $\times$ detector cells, 14 admitted to the formal test after the admission rules
-  (at least 30 segments, a realised benign rate below 0.30, a disjoint calibration split and verified
+  (at least 30 segments, a realised exclusive benign-window rate at most 0.30, a disjoint calibration split and verified
   score alignment).
-* No admitted cell supports a structural gain of five percentage points; 7 exclude it and 7 are
+* No admitted public-benchmark cell supports a structural gain of five percentage points; 7 exclude it and 7 are
   undecided.
 * Only one admitted cell (VAR-residual on SVDB) reaches the 80% planning power target; for the rest the
   benign sample alone caps the attainable power below 0.8.
@@ -105,8 +102,23 @@ python experiments/bench_mps/validity_v1.py --version v3
 
 The conditional residual detected 428/720 structural segments and alarmed exclusively on 428/1,920 labelled segments and 702/1,680 benign windows. Its gain was -19.49 points (descriptive 95% series-bootstrap interval -20.75 to -18.20). Its 41.79% benign-exclusive rate makes it diagnostic. VAR-res excluded five points, with a gain of +0.47 points (95% interval +0.16 to +0.89). The per-series counts and sizing calculation are in `results/master/bench_mps_v3_*.csv`. Each interval conditions on the shared trajectory.
 
+The v1-format calibration replay verified the float16 zero placeholders on all 240 v3 conditional score arrays. Each cutoff used 97 scored endpoints in rows [2069, 2841) after masking 675 placeholders. All 240 cutoffs matched the earlier direct-score calculation, which represented missing endpoints as NaN. The per-series thresholds for both paths and the zero-inclusive comparison are in `results/master/bench_mps_v3_calibration.csv`. The 702 benign-exclusive hits occurred at the second, fourth and sixth of the seven benign windows (236, 233 and 233 series, respectively). The 30% ceiling precludes a formal gain verdict for this detector.
+
+Removing all injections preserved all 702 exclusive benign hits at those same three positions. Changing only the calibration source removed all 702. The historical conditional-residual cutoff was exceeded by 10.37% of independent benign calibration endpoints at a nominal 1% budget.
+
+## Independent-trajectory confirmation
+
+The frozen results are in [the confirmation CSV](results/master/confirmatory_bat_results.csv). Gain is the detector-exclusive labelled rate minus the detector-exclusive benign rate. Intervals resample whole independent trajectories. Counts below use the comparator named in each row.
+
+| Detector versus comparator | Trajectories | Exclusive labelled | Exclusive benign | Gain in percentage points (95% interval) | Five-point verdict |
+|---|---:|---:|---:|---|---|
+| v3 conditional residual vs BAT marginal | 240 | 91/1920 | 61/1680 | +1.1 [-0.2, +2.3] | Excluded |
+| v2 fixed single channel vs BAT marginal | 120 | 74/960 | 120/840 | -6.6 [-9.5, -3.6] | Excluded |
+| v2 oracle vs BAT marginal | 120 | 281/960 | 134/840 | +13.3 [+9.7, +16.8] | Supported |
+| v2 oracle vs fixed single channel | 120 | 352/960 | 130/840 | +21.2 [+17.2, +25.0] | Supported |
+
+The v2 oracle uses the generating parameters to detect a purely cross-variable covariance intervention. It serves as a theoretical positive control for the test.
+
 ## Licence and citation
 
 MIT for the code; the benchmark data are released under CC BY 4.0. See `LICENSE` and `CITATION.cff`.
-
-The v1-format calibration replay verified the float16 zero placeholders on all 240 v3 conditional score arrays. Each cutoff used 97 scored endpoints in rows [2069, 2841) after masking 675 placeholders. All 240 cutoffs matched the earlier direct-score calculation, which represented missing endpoints as NaN. The per-series thresholds for both paths and the zero-inclusive comparison are in `results/master/bench_mps_v3_calibration.csv`. The 702 benign-exclusive hits occurred at the second, fourth and sixth of the seven benign windows (236, 233 and 233 series, respectively). The 30% ceiling precludes a formal gain verdict for this detector.
