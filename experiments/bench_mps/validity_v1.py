@@ -64,6 +64,7 @@ def main(version="v1"):
     dataset = ROOT / "data" / f"bench_mps_{version}"
     families = {"s4": "v3 VAR-res", "cond": "v3 Cond-res"} if v3 else FAMILIES
     counts = []
+    calibration_audit = []
     sources = sorted((dataset / "series").glob("*.npz"))
     expected = 240 if v3 else 120
     if len(sources) != expected:
@@ -82,22 +83,41 @@ def main(version="v1"):
                   for a, b in runs_of(y[eval_start:] == 0, 1) if b-a >= 2*WINDOW+100]
         for folder, family in families.items():
             if v3 and folder == "cond":
-                # Match the numeric precision of the saved v1 conditional scores.
                 raw = conditional_residual(x.astype(float), train_end)
-                score = raw.astype(np.float16).astype(float)
+                missing = ~np.isfinite(margin)
+                assert np.isnan(raw[missing]).all() and np.isfinite(raw[~missing]).all()
+                exported = np.nan_to_num(raw, nan=0.).astype(np.float16)
+                path = dataset / "scores" / folder / f"{source.stem}.npy"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if not path.exists():
+                    np.save(path, exported)
+                stored = np.load(path)
+                assert stored.dtype == np.float16 and np.array_equal(stored, exported)
+                score = stored.astype(float)
             else:
                 score = (var_residual_score(x.astype(float), train_end) if folder == "s4" else
                      rank_lr_score(x, calibration) if folder == "rank" else
                      np.load(DATA / "scores" / folder / f"{source.stem}.npy").astype(float))
             assert score.shape == y.shape
-            if folder == "cond" and not v3:
+            if folder == "cond":
                 # The float16 export replaced missing stride endpoints with zero.
                 # The marginal and conditional scorers use the same endpoint grid.
                 missing = ~np.isfinite(margin)
                 assert np.all(score[missing] == 0)
+                assert np.isfinite(score[~missing]).all()
+                if v3:
+                    unmasked_cutoff = np.quantile(score[calibration], .99)
                 score[missing] = np.nan
             cal = slice(calibration.start, cal_end-63) if folder == "catch" else calibration
-            hit = score > np.nanquantile(score[cal], .99)
+            endpoints = score[cal][np.isfinite(score[cal])]
+            cutoff = np.quantile(endpoints, .99)
+            hit = score > cutoff
+            if v3 and folder == "cond":
+                old_cutoff = np.nanquantile(raw[cal].astype(np.float16).astype(float), .99)
+                calibration_audit.append(dict(series=source.stem, start=cal.start, stop=cal.stop,
+                                              scored=len(endpoints), placeholders=int(missing[cal].sum()),
+                                              masked_cutoff=cutoff, previous_cutoff=old_cutoff,
+                                              zero_inclusive_cutoff=unmasked_cutoff))
             segment_hit = []
             structural_hit = []
             exclusive_structural = 0
@@ -150,6 +170,7 @@ def main(version="v1"):
     OUT.write_text("".join(fresh[:1] + v1_rows + v3_rows), encoding="utf-8")
     if v3:
         write_v3_design(dataset)
+        pd.DataFrame(calibration_audit).to_csv(OUT.with_name("bench_mps_v3_calibration.csv"), index=False)
     print(summary.to_string(index=False))
 
 

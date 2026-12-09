@@ -108,3 +108,5 @@ The conditional residual detected 428/720 structural segments and alarmed exclus
 ## Licence and citation
 
 MIT for the code; the benchmark data are released under CC BY 4.0. See `LICENSE` and `CITATION.cff`.
+
+The v1-format calibration replay verified the float16 zero placeholders on all 240 v3 conditional score arrays. Each cutoff used 97 scored endpoints in rows [2069, 2841) after masking 675 placeholders. All 240 cutoffs matched the earlier direct-score calculation, which represented missing endpoints as NaN. The per-series thresholds for both paths and the zero-inclusive comparison are in `results/master/bench_mps_v3_calibration.csv`. The 702 benign-exclusive hits occurred at the second, fourth and sixth of the seven benign windows (236, 233 and 233 series, respectively). The 30% ceiling precludes a formal gain verdict for this detector.
