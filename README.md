@@ -1,7 +1,13 @@
-# Can a Benchmark Test a Structural Claim?
+# BAT-MTSAD: benchmark adequacy testing for multivariate time-series anomaly detection
 
-Code, generated scores and result tables for the paper *Can a Benchmark Test a Structural Claim? A
-Statistical Adequacy Framework for Multivariate Time-Series Anomaly Detection*.
+Code, generated scores and result tables for *Can a Benchmark Test a Structural Claim? A Statistical
+Adequacy Framework for Multivariate Time-Series Anomaly Detection*.
+
+**Authors.** Wenjie Yang (corresponding, yangwenjie@cafuc.edu.cn) and Xin Wang
+(wangxin@cafuc.edu.cn), School of Computer Science and Artificial Intelligence, Civil Aviation Flight
+University of China.
+
+**Version.** 1.2.0 (10 December 2026). Cite via `CITATION.cff`.
 
 The paper asks a question that is usually left implicit: when a structure-aware detector is reported to
 beat a marginal baseline, **could the benchmark on which the claim was made have resolved the

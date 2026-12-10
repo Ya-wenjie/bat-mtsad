@@ -1,8 +1,17 @@
 cff-version: 1.2.0
-title: Can a Benchmark Test a Structural Claim? Code and benchmark
+title: "Can a Benchmark Test a Structural Claim? A Statistical Adequacy Framework for Multivariate Time-Series Anomaly Detection"
 message: If you use this code or BENCH-MPS, cite the paper.
+type: software
+version: 1.2.0
+date-released: 2026-12-10
 authors:
   - family-names: Yang
     given-names: Wenjie
-year: 2026
+    email: yangwenjie@cafuc.edu.cn
+    affiliation: "School of Computer Science and Artificial Intelligence, Civil Aviation Flight University of China, Guanghan, Sichuan 618307, China"
+    corresponding: true
+  - family-names: Wang
+    given-names: Xin
+    email: wangxin@cafuc.edu.cn
+    affiliation: "School of Computer Science and Artificial Intelligence, Civil Aviation Flight University of China, Guanghan, Sichuan 618307, China"
 license: MIT
