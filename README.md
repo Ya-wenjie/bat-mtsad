@@ -144,3 +144,13 @@ re-run with each file's benign runs split into a calibration half and an evaluat
 return to 0.000-0.025, thirteen of fourteen benchmarks satisfy the two-sided budget rule, and the
 conclusion is unchanged (no benchmark supports a five-point gain; SVDB comes closest at 0.074
 [0.047, 0.098]). The analysis is nalysis/heldout_budget_analysis.py.
+
+## Consistency gate (10 December 2026)
+
+
+esults/file_bootstrap.csv holds the file-level bootstrap of the recalibrated comparisons, and
+
+esults/pooled_rates.csv the pooled alarm numerators and denominators behind the realised rates.
+nalysis/heldout_bootstrap.py, nalysis/heldout_pooled_rates.py and nalysis/calibration_figure.py
+regenerate them and the before/after figure; nalysis/cache_scores.py rebuilds the score cache. The
+appendix table is nalysis/heldout_table.py.

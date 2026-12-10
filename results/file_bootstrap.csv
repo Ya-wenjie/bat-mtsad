@@ -1,0 +1,10 @@
+dataset,files,m,n,X,K,delta,ci_lo,ci_hi,interval_type,nc_lo,nc_hi,verdict,provisional,p_fisher,pi_plan,m_star
+Exathlon,27,118,59,0,2,-0.0339,-0.1034,0.0,file,-0.1275,0.0144,excluded,False,1.0,0.1029,
+SMAP,27,34,33,0,1,-0.0303,-0.1,0.0,file,-0.1752,0.0993,excluded,False,1.0,0.1359,
+LTDB,5,523,85,137,23,-0.0086,-0.0857,0.2418,file,-0.1237,0.0882,undecided,True,0.6233,0.3611,
+GHL,25,54,33,0,0,0.0,-0.1298,0.0828,newcombe (degenerate),-0.1298,0.0828,undecided,True,1.0,0.0868,
+SWaT,2,33,10,0,0,0.0,-0.3445,0.1302,newcombe (degenerate),-0.3445,0.1302,undecided,True,1.0,0.2589,
+SMD,22,98,103,2,1,0.0107,-0.0006,0.0342,file,-0.043,0.0699,excluded,False,0.4813,0.0452,
+MITDB,13,197,90,18,4,0.0469,-0.0521,0.1542,file,-0.0328,0.1065,undecided,False,0.1235,0.0988,
+SVDB,31,2113,891,348,81,0.0738,-0.0149,0.1758,file,0.0475,0.0981,undecided,False,0.0,0.1083,367.0
+CATSv2,6,69,41,16,4,0.1343,-0.0667,0.2952,file,-0.0345,0.2711,undecided,True,0.0622,0.2095,
